@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/node";
 import { prisma } from "../configs/prisma.js";
 import { getVideoEntitlement } from "../services/entitlements.js";
+import { cleanupExpiredTemporaryProjects } from "../services/media.js";
 // Get user credits
 export const getUserCredits = async (req, res) => {
     try {
@@ -38,8 +39,9 @@ export const getUserEntitlements = async (req, res) => {
 export const getAllProjects = async (req, res) => {
     try {
         const { userId } = req.auth();
+        await cleanupExpiredTemporaryProjects(userId);
         const projects = await prisma.project.findMany({
-            where: { userId },
+            where: { userId, isSaved: true },
             orderBy: { createdAt: 'desc' }
         });
         res.json({ projects });
@@ -69,6 +71,27 @@ export const getProjectById = async (req, res) => {
         console.log(error);
     }
 };
+export const saveProject = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { projectId } = req.params;
+        const project = await prisma.project.findFirst({
+            where: { id: projectId, userId },
+            select: { id: true },
+        });
+        if (!project)
+            return res.status(404).json({ message: "Project not found" });
+        await prisma.project.update({
+            where: { id: project.id },
+            data: { isSaved: true, temporaryExpiresAt: null },
+        });
+        res.json({ saved: true });
+    }
+    catch (error) {
+        Sentry.captureException(error);
+        res.status(500).json({ message: "Unable to save generation" });
+    }
+};
 // publish / unpublish project
 export const toggleProjectPublic = async (req, res) => {
     try {
@@ -80,6 +103,8 @@ export const toggleProjectPublic = async (req, res) => {
         if (!project) {
             return res.status(404).json({ error: "Project not found" });
         }
+        if (!project.isSaved)
+            return res.status(403).json({ error: "Save this generation before publishing it" });
         if (!project?.generatedImage && !project?.generatedVideo) {
             return res.status(404).json({ error: "Image or video not generated" });
         }

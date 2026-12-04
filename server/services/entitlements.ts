@@ -1,10 +1,11 @@
 import { prisma } from "../configs/prisma.js";
 
-export type VideoQuality = "480p" | "1080p";
+export type VideoQuality = "480p" | "720p" | "1080p";
+type MaximumVideoQuality = "480p" | "1080p";
 
 export const getVideoEntitlement = async (userId: string): Promise<{
     isPremium: boolean;
-    maxVideoQuality: VideoQuality;
+    maxVideoQuality: MaximumVideoQuality;
 }> => {
     const now = new Date();
     const activeSubscription = await prisma.clerkSubscription.findFirst({

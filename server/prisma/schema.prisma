@@ -34,6 +34,111 @@ model User {
   followers     UserFollow[]        @relation("UserFollowedBy")
   following     UserFollow[]        @relation("UserFollows")
   collections   Collection[]
+  settings      UserSettings?
+  creditTransactions CreditTransaction[]
+  notifications Notification[]
+  supportTickets SupportTicket[]
+  blockedUsers UserBlock[] @relation("UserBlocks")
+  blockedBy    UserBlock[] @relation("UserBlockedBy")
+}
+
+model UserSettings {
+  userId                    String   @id
+  theme                     String   @default("dark")
+  accentColor               String   @default("#4f46e5")
+  language                  String   @default("en")
+  dashboardLayout           String   @default("comfortable")
+  reducedMotion             Boolean  @default(false)
+  defaultAspectRatio        String   @default("9:16")
+  defaultImageModel         String   @default("gemini-3-pro-image-preview")
+  defaultVideoModel         String   @default("veo-3.1-generate-preview")
+  defaultImageQuality       String   @default("standard")
+  defaultVideoQuality       String   @default("720p")
+  defaultVideoDuration      Int      @default(5)
+  defaultVoiceAgentId       String   @default("")
+  defaultVoiceRate          Float    @default(1.0)
+  defaultVoicePitch         Float    @default(1.0)
+  autoGenerateCaptions      Boolean  @default(false)
+  autoSaveGenerations       Boolean  @default(true)
+  profileVisibility         String   @default("public")
+  showActivityStatus        Boolean  @default(false)
+  allowFollowers            Boolean  @default(true)
+  allowComments             Boolean  @default(true)
+  allowReposts              Boolean  @default(true)
+  allowDownloads            Boolean  @default(true)
+  defaultPublishingVisibility String @default("private")
+  creatorBio                String   @default("")
+  creatorPortfolioUrl       String   @default("")
+  creatorSocialLinks        Json     @default("{}")
+  notificationPreferences   Json     @default("{}")
+  notificationChannels      Json     @default("{\"inApp\":true,\"email\":false,\"browserPush\":false}")
+  defaultExportFormat       String   @default("mp4")
+  autoDeleteDays            Int      @default(0)
+  watermarkEnabled          Boolean  @default(false)
+  enabledServices           Json     @default("{}")
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model CreditTransaction {
+  id          String   @id @default(uuid())
+  userId      String
+  projectId   String?
+  type        String
+  amount      Int
+  description String
+  externalId  String?  @unique
+  createdAt   DateTime @default(now())
+
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  type      String
+  title     String
+  message   String
+  href      String   @default("")
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model SupportTicket {
+  id        String   @id @default(uuid())
+  userId    String
+  category  String
+  subject   String
+  message   String
+  status    String   @default("open")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model UserBlock {
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker User @relation("UserBlocks", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("UserBlockedBy", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId, createdAt])
 }
 
 model VoiceAgent {
@@ -62,13 +167,19 @@ model Project {
   aspectRatio        String   @default("9:16")
   targetLength       Int      @default(5)
   uploadedImages     String[]
+  uploadedImageBytes Int[]    @default([])
   generatedImage     String   @default("")
+  generatedImageBytes Int     @default(0)
   generatedVideo     String   @default("")
+  generatedVideoBytes Int     @default(0)
   generatedAudio     String   @default("")
+  generatedAudioBytes Int     @default(0)
   voiceScript        String   @default("")
   captions           String   @default("")
   isGenerating       Boolean  @default(false)
   isPublished        Boolean  @default(false)
+  isSaved            Boolean  @default(true)
+  temporaryExpiresAt DateTime?
   error              String   @default("")
 
   createdAt DateTime @default(now())
@@ -82,6 +193,7 @@ model Project {
   reposts         ProjectRepost[]
   views           ProjectView[]
   collectionLinks CollectionProject[]
+  creditTransactions CreditTransaction[]
 
   @@index([isPublished, createdAt])
   @@index([isPublished, aspectRatio, createdAt])

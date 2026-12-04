@@ -40,6 +40,11 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     User: 'User',
+    UserSettings: 'UserSettings',
+    CreditTransaction: 'CreditTransaction',
+    Notification: 'Notification',
+    SupportTicket: 'SupportTicket',
+    UserBlock: 'UserBlock',
     VoiceAgent: 'VoiceAgent',
     Project: 'Project',
     ProjectLike: 'ProjectLike',
@@ -71,6 +76,78 @@ export const UserScalarFieldEnum = {
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
+export const UserSettingsScalarFieldEnum = {
+    userId: 'userId',
+    theme: 'theme',
+    accentColor: 'accentColor',
+    language: 'language',
+    dashboardLayout: 'dashboardLayout',
+    reducedMotion: 'reducedMotion',
+    defaultAspectRatio: 'defaultAspectRatio',
+    defaultImageModel: 'defaultImageModel',
+    defaultVideoModel: 'defaultVideoModel',
+    defaultImageQuality: 'defaultImageQuality',
+    defaultVideoQuality: 'defaultVideoQuality',
+    defaultVideoDuration: 'defaultVideoDuration',
+    defaultVoiceAgentId: 'defaultVoiceAgentId',
+    defaultVoiceRate: 'defaultVoiceRate',
+    defaultVoicePitch: 'defaultVoicePitch',
+    autoGenerateCaptions: 'autoGenerateCaptions',
+    autoSaveGenerations: 'autoSaveGenerations',
+    profileVisibility: 'profileVisibility',
+    showActivityStatus: 'showActivityStatus',
+    allowFollowers: 'allowFollowers',
+    allowComments: 'allowComments',
+    allowReposts: 'allowReposts',
+    allowDownloads: 'allowDownloads',
+    defaultPublishingVisibility: 'defaultPublishingVisibility',
+    creatorBio: 'creatorBio',
+    creatorPortfolioUrl: 'creatorPortfolioUrl',
+    creatorSocialLinks: 'creatorSocialLinks',
+    notificationPreferences: 'notificationPreferences',
+    notificationChannels: 'notificationChannels',
+    defaultExportFormat: 'defaultExportFormat',
+    autoDeleteDays: 'autoDeleteDays',
+    watermarkEnabled: 'watermarkEnabled',
+    enabledServices: 'enabledServices',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const CreditTransactionScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    projectId: 'projectId',
+    type: 'type',
+    amount: 'amount',
+    description: 'description',
+    externalId: 'externalId',
+    createdAt: 'createdAt'
+};
+export const NotificationScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    type: 'type',
+    title: 'title',
+    message: 'message',
+    href: 'href',
+    readAt: 'readAt',
+    createdAt: 'createdAt'
+};
+export const SupportTicketScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    category: 'category',
+    subject: 'subject',
+    message: 'message',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
+export const UserBlockScalarFieldEnum = {
+    blockerId: 'blockerId',
+    blockedId: 'blockedId',
+    createdAt: 'createdAt'
+};
 export const VoiceAgentScalarFieldEnum = {
     id: 'id',
     name: 'name',
@@ -92,13 +169,19 @@ export const ProjectScalarFieldEnum = {
     aspectRatio: 'aspectRatio',
     targetLength: 'targetLength',
     uploadedImages: 'uploadedImages',
+    uploadedImageBytes: 'uploadedImageBytes',
     generatedImage: 'generatedImage',
+    generatedImageBytes: 'generatedImageBytes',
     generatedVideo: 'generatedVideo',
+    generatedVideoBytes: 'generatedVideoBytes',
     generatedAudio: 'generatedAudio',
+    generatedAudioBytes: 'generatedAudioBytes',
     voiceScript: 'voiceScript',
     captions: 'captions',
     isGenerating: 'isGenerating',
     isPublished: 'isPublished',
+    isSaved: 'isSaved',
+    temporaryExpiresAt: 'temporaryExpiresAt',
     error: 'error',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -162,9 +245,17 @@ export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
 };
+export const JsonNullValueInput = {
+    JsonNull: JsonNull
+};
 export const QueryMode = {
     default: 'default',
     insensitive: 'insensitive'
+};
+export const JsonNullValueFilter = {
+    DbNull: DbNull,
+    JsonNull: JsonNull,
+    AnyNull: AnyNull
 };
 export const NullsOrder = {
     first: 'first',

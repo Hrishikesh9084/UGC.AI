@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth, useClerk, useUser } from '@clerk/clerk-react'
-import { ArrowLeft, Loader2, UserCheck, UserPlus, UserRound, Users } from 'lucide-react'
+import { ArrowLeft, Ban, Loader2, UserCheck, UserPlus, UserRound, Users } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api from '../configs/axios'
 import ProjectCard from '../components/ProjectCard'
@@ -9,7 +9,15 @@ import VerifiedBadge from '../components/VerifiedBadge'
 import type { Project } from '../types'
 
 interface CreatorProfileData {
-  user: { id: string; name?: string; image?: string; isVerified?: boolean }
+  user: {
+    id: string;
+    name?: string;
+    image?: string;
+    isVerified?: boolean;
+    bio?: string;
+    portfolioUrl?: string;
+    socialLinks?: Record<string, string>;
+  }
   projects: Project[]
   followerCount: number
   followingCount: number
@@ -46,13 +54,30 @@ const CreatorProfile = () => {
     void fetchProfile()
   }, [userId, getToken])
 
+  const blockCreator = async () => {
+    if (!userId || !user) {
+      openSignIn()
+      return
+    }
+    if (!window.confirm(`Block ${profile?.user.name || 'this creator'}? Their content and interactions will be hidden from you.`)) return
+    try {
+      const token = await getToken()
+      await api.post(`/api/user/blocked-users/${userId}`, {}, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      toast.success('Creator blocked')
+      navigate('/community')
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || error.message || 'Unable to block creator')
+    }
+  }
+
   const toggleFollow = async () => {
     if (!profile || !userId || followPending) return
     if (!user) {
       openSignIn()
       return
     }
-
     setFollowPending(true)
     try {
       const token = await getToken()
@@ -108,24 +133,38 @@ const CreatorProfile = () => {
               <p className='mt-2 flex items-center gap-2 text-sm text-gray-400'>
                 <Users className='size-4' /> {profile.followerCount} followers <span className='text-gray-700'>·</span> {profile.followingCount} following
               </p>
+              {profile.user.bio && <p className='mt-3 max-w-xl text-sm text-gray-300'>{profile.user.bio}</p>}
+              <div className='mt-3 flex flex-wrap gap-3 text-xs text-indigo-300'>
+                {profile.user.portfolioUrl && <a href={profile.user.portfolioUrl} target='_blank' rel='noreferrer'>Portfolio</a>}
+                {Object.entries(profile.user.socialLinks || {}).map(([network, url]) => (
+                  <a key={network} href={url} target='_blank' rel='noreferrer' className='capitalize'>{network}</a>
+                ))}
+              </div>
             </div>
           </div>
           {user?.id !== profile.user.id && (
-            <button
-              onClick={() => void toggleFollow()}
-              disabled={followPending}
-              aria-pressed={profile.isFollowing}
-              aria-label={profile.isFollowing ? `Unfollow ${profile.user.name || 'creator'}` : `Follow ${profile.user.name || 'creator'}`}
-              className={`inline-flex min-w-32 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-wait disabled:opacity-60 ${profile.isFollowing ? 'border border-white/15 bg-white/5 text-white hover:bg-white/10' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}
-            >
-              {followPending ? (
-                <><Loader2 className='size-4 animate-spin' /> Updating</>
-              ) : profile.isFollowing ? (
-                <><UserCheck className='size-4' /> Following</>
-              ) : (
-                <><UserPlus className='size-4' /> Follow</>
+            <div className='flex gap-2'>
+              <button
+                onClick={() => void toggleFollow()}
+                disabled={followPending}
+                aria-pressed={profile.isFollowing}
+                aria-label={profile.isFollowing ? `Unfollow ${profile.user.name || 'creator'}` : `Follow ${profile.user.name || 'creator'}`}
+                className={`inline-flex min-w-32 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-wait disabled:opacity-60 ${profile.isFollowing ? 'border border-white/15 bg-white/5 text-white hover:bg-white/10' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}
+              >
+                {followPending ? (
+                  <><Loader2 className='size-4 animate-spin' /> Updating</>
+                ) : profile.isFollowing ? (
+                  <><UserCheck className='size-4' /> Following</>
+                ) : (
+                  <><UserPlus className='size-4' /> Follow</>
+                )}
+              </button>
+              {user && (
+                <button onClick={() => void blockCreator()} className='inline-flex items-center gap-2 rounded-xl border border-red-400/20 px-4 py-3 text-sm text-red-300 hover:bg-red-500/10'>
+                  <Ban className='size-4' /> Block
+                </button>
               )}
-            </button>
+            </div>
           )}
         </section>
 

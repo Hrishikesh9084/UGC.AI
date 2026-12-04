@@ -52,6 +52,11 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  UserSettings: 'UserSettings',
+  CreditTransaction: 'CreditTransaction',
+  Notification: 'Notification',
+  SupportTicket: 'SupportTicket',
+  UserBlock: 'UserBlock',
   VoiceAgent: 'VoiceAgent',
   Project: 'Project',
   ProjectLike: 'ProjectLike',
@@ -95,6 +100,98 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const UserSettingsScalarFieldEnum = {
+  userId: 'userId',
+  theme: 'theme',
+  accentColor: 'accentColor',
+  language: 'language',
+  dashboardLayout: 'dashboardLayout',
+  reducedMotion: 'reducedMotion',
+  defaultAspectRatio: 'defaultAspectRatio',
+  defaultImageModel: 'defaultImageModel',
+  defaultVideoModel: 'defaultVideoModel',
+  defaultImageQuality: 'defaultImageQuality',
+  defaultVideoQuality: 'defaultVideoQuality',
+  defaultVideoDuration: 'defaultVideoDuration',
+  defaultVoiceAgentId: 'defaultVoiceAgentId',
+  defaultVoiceRate: 'defaultVoiceRate',
+  defaultVoicePitch: 'defaultVoicePitch',
+  autoGenerateCaptions: 'autoGenerateCaptions',
+  autoSaveGenerations: 'autoSaveGenerations',
+  profileVisibility: 'profileVisibility',
+  showActivityStatus: 'showActivityStatus',
+  allowFollowers: 'allowFollowers',
+  allowComments: 'allowComments',
+  allowReposts: 'allowReposts',
+  allowDownloads: 'allowDownloads',
+  defaultPublishingVisibility: 'defaultPublishingVisibility',
+  creatorBio: 'creatorBio',
+  creatorPortfolioUrl: 'creatorPortfolioUrl',
+  creatorSocialLinks: 'creatorSocialLinks',
+  notificationPreferences: 'notificationPreferences',
+  notificationChannels: 'notificationChannels',
+  defaultExportFormat: 'defaultExportFormat',
+  autoDeleteDays: 'autoDeleteDays',
+  watermarkEnabled: 'watermarkEnabled',
+  enabledServices: 'enabledServices',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserSettingsScalarFieldEnum = (typeof UserSettingsScalarFieldEnum)[keyof typeof UserSettingsScalarFieldEnum]
+
+
+export const CreditTransactionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  projectId: 'projectId',
+  type: 'type',
+  amount: 'amount',
+  description: 'description',
+  externalId: 'externalId',
+  createdAt: 'createdAt'
+} as const
+
+export type CreditTransactionScalarFieldEnum = (typeof CreditTransactionScalarFieldEnum)[keyof typeof CreditTransactionScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  href: 'href',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const SupportTicketScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  category: 'category',
+  subject: 'subject',
+  message: 'message',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupportTicketScalarFieldEnum = (typeof SupportTicketScalarFieldEnum)[keyof typeof SupportTicketScalarFieldEnum]
+
+
+export const UserBlockScalarFieldEnum = {
+  blockerId: 'blockerId',
+  blockedId: 'blockedId',
+  createdAt: 'createdAt'
+} as const
+
+export type UserBlockScalarFieldEnum = (typeof UserBlockScalarFieldEnum)[keyof typeof UserBlockScalarFieldEnum]
+
+
 export const VoiceAgentScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -120,13 +217,19 @@ export const ProjectScalarFieldEnum = {
   aspectRatio: 'aspectRatio',
   targetLength: 'targetLength',
   uploadedImages: 'uploadedImages',
+  uploadedImageBytes: 'uploadedImageBytes',
   generatedImage: 'generatedImage',
+  generatedImageBytes: 'generatedImageBytes',
   generatedVideo: 'generatedVideo',
+  generatedVideoBytes: 'generatedVideoBytes',
   generatedAudio: 'generatedAudio',
+  generatedAudioBytes: 'generatedAudioBytes',
   voiceScript: 'voiceScript',
   captions: 'captions',
   isGenerating: 'isGenerating',
   isPublished: 'isPublished',
+  isSaved: 'isSaved',
+  temporaryExpiresAt: 'temporaryExpiresAt',
   error: 'error',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -234,6 +337,13 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -242,9 +352,19 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+

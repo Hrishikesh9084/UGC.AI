@@ -50,3 +50,66 @@
         @apply cursor-pointer;
     }
 }
+
+html[data-theme="light"] body {
+    background-color: #f8fafc;
+    color: #111827;
+}
+
+html[data-theme="light"] .bg-black {
+    background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .bg-gray-950,
+html[data-theme="light"] .bg-gray-900 {
+    background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .text-white {
+    color: #111827 !important;
+}
+
+html[data-theme="light"] .text-gray-100,
+html[data-theme="light"] .text-gray-200,
+html[data-theme="light"] .text-gray-300 {
+    color: #374151 !important;
+}
+
+html[data-theme="light"] .text-gray-400,
+html[data-theme="light"] .text-gray-500 {
+    color: #6b7280 !important;
+}
+
+html[data-theme="light"] .border-gray-800 {
+    border-color: #e5e7eb !important;
+}
+
+.bg-indigo-600 {
+    background-color: var(--user-accent-color, #4f46e5);
+}
+
+.text-indigo-400,
+.text-indigo-500 {
+    color: var(--user-accent-color, #4f46e5);
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+}
+
+html[data-layout="compact"] .gap-6 {
+    gap: 1rem;
+}
+
+html[data-layout="compact"] .p-6 {
+    padding: 1rem;
+}
+
+html[data-layout="compact"] .space-y-5 > :not(:first-child) {
+    margin-top: 0.75rem;
+}

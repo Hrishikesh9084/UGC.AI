@@ -59,6 +59,7 @@ export interface Project {
     generatedVideo?: string;
     isGenerating: boolean;
     isPublished: boolean;
+    isSaved?: boolean;
     error?: string;
     createdAt: Date | string;
     updatedAt: Date | string;

@@ -9,6 +9,11 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/UserSettings.js'
+export type * from './models/CreditTransaction.js'
+export type * from './models/Notification.js'
+export type * from './models/SupportTicket.js'
+export type * from './models/UserBlock.js'
 export type * from './models/VoiceAgent.js'
 export type * from './models/Project.js'
 export type * from './models/ProjectLike.js'

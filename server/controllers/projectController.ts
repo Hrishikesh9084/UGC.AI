@@ -3,12 +3,16 @@ import * as Sentry from '@sentry/node'
 import { prisma } from "../configs/prisma.js";
 import { v2 as cloudinary } from 'cloudinary';
 import { GenerateContentConfig, HarmBlockThreshold, HarmCategory } from '@google/genai';
+import { randomUUID } from 'node:crypto';
 import fs from 'fs';
 import path from 'path'
 import os from 'os'
 import ai from "../configs/ai.js";
 import axios from "axios";
 import { getVideoEntitlement, VideoQuality } from "../services/entitlements.js";
+import { applyCreditChange } from "../services/credits.js";
+import { deleteCloudinaryAssets } from "../services/media.js";
+import { createInAppNotification } from "../services/notifications.js";
 
 const loadImage = (path: string, mimeType: string) => {
     return {
@@ -22,9 +26,10 @@ const loadImage = (path: string, mimeType: string) => {
 // create project
 export const createProject = async (req: Request, res: Response) => {
 
-    let tempProjectId: string;
+    let tempProjectId: string | null = null;
     const { userId } = req.auth();
     let isCreditDeducted = false;
+    const chargeId = `generation:image:${randomUUID()}`;
 
     const {
         name = 'New Project',
@@ -48,34 +53,40 @@ export const createProject = async (req: Request, res: Response) => {
         return res.status(400).json({ message: 'voiceScript and captions must be strings of at most 50000 characters.' });
     }
 
-    const user = await prisma.user.findUnique({
-        where: { id: userId }
-    })
-
-    if (!user || user.credits < 5) {
-        return res.status(401).json({ message: 'Insufficient credits' });
-    } else {
-        // Deduct 5 credits for project creation
-        await prisma.user.update({
-            where: { id: userId },
-            data: { credits: { decrement: 5 } }
-        }).then(() => {
-            isCreditDeducted = true
-        })
+    try {
+        isCreditDeducted = await applyCreditChange({
+            userId,
+            amount: -5,
+            type: "image_generation",
+            description: "AI image generation",
+            externalId: chargeId,
+        });
+    } catch (error) {
+        Sentry.captureException(error);
+        return res.status(500).json({ message: "Unable to update credit balance" });
     }
+    if (!isCreditDeducted) return res.status(402).json({ message: 'Insufficient credits' });
 
     try {
+        const settings = await prisma.userSettings.findUnique({ where: { userId } });
+        const effectiveAspectRatio = aspectRatio === "16:9" ? "16:9" : settings?.defaultAspectRatio || "9:16";
+        const isSaved = settings?.autoSaveGenerations !== false;
+        const temporaryExpiresAt = !isSaved && settings && settings.autoDeleteDays > 0
+            ? new Date(Date.now() + settings.autoDeleteDays * 24 * 60 * 60 * 1000)
+            : null;
 
-        let uploadedImages = await Promise.all(images.map(async (item: any) => {
-            let result = await cloudinary.uploader.upload(item.path, { resource_type: 'image' });
-            return result.secure_url;
-        })
-        )
+        const uploadedImageResults = await Promise.all(images.map(async (item: any) =>
+            cloudinary.uploader.upload(item.path, { resource_type: 'image' })
+        ));
+        const uploadedImages = uploadedImageResults.map((result) => result.secure_url);
+        const uploadedImageBytes = uploadedImageResults.map((result) => result.bytes);
         let audioUrl = "";
+        let audioBytes = 0;
         if (generatedAudio) {
             if (generatedAudio.startsWith('data:audio')) {
                 const uploadResult = await cloudinary.uploader.upload(generatedAudio, { resource_type: 'video' }); // Cloudinary treats audio as video
                 audioUrl = uploadResult.secure_url;
+                audioBytes = uploadResult.bytes;
             } else {
                 audioUrl = generatedAudio;
             }
@@ -88,20 +99,28 @@ export const createProject = async (req: Request, res: Response) => {
                 productName,
                 productDescription,
                 userPrompt,
-                aspectRatio,
+                aspectRatio: effectiveAspectRatio,
                 targetLength: parseInt(targetLength),
                 uploadedImages,
+                uploadedImageBytes,
                 generatedAudio: audioUrl,
+                generatedAudioBytes: audioBytes,
                 voiceScript,
-                captions,
+                captions: captions || (settings?.autoGenerateCaptions ? voiceScript : ""),
+                isSaved,
+                temporaryExpiresAt,
+                isPublished: false,
                 isGenerating: true
             }
         })
 
         tempProjectId = project.id;
+        await prisma.creditTransaction.update({
+            where: { externalId: chargeId },
+            data: { projectId: project.id },
+        });
 
-        // const model = 'gemini-3-pro-image-preview';
-        const model = 'gemini-3-pro-image-preview';
+        const model = settings?.defaultImageModel || 'gemini-3-pro-image-preview';
 
         const generationConfig: GenerateContentConfig = {
             maxOutputTokens: 32768,
@@ -110,7 +129,7 @@ export const createProject = async (req: Request, res: Response) => {
             responseModalities: ["IMAGE"],
             imageConfig: {
                 aspectRatio: aspectRatio || '9:16',
-                imageSize: '1K',
+                imageSize: settings?.defaultImageQuality === "hd" ? '2K' : '1K',
             },
             safetySettings: [
                 {
@@ -174,14 +193,23 @@ export const createProject = async (req: Request, res: Response) => {
             where: { id: project.id },
             data: {
                 generatedImage: uploadResult.secure_url,
+                generatedImageBytes: uploadResult.bytes,
+                isPublished: isSaved && settings?.defaultPublishingVisibility === "public",
                 isGenerating: false
             }
         })
 
+        await createInAppNotification({
+            userId,
+            preference: "generationCompleted",
+            title: "Image generation complete",
+            message: `${name} is ready to view`,
+            href: `/result/${project.id}`,
+        });
         res.json({ projectId: project.id })
 
     } catch (error: any) {
-        if (tempProjectId!) {
+        if (tempProjectId) {
             // Update project status and error message
             await prisma.project.update({
                 where: {
@@ -192,11 +220,22 @@ export const createProject = async (req: Request, res: Response) => {
         }
         if (isCreditDeducted) {
             // add credit back
-            await prisma.user.update({
-                where: { id: userId },
-                data: { credits: { increment: 5 } }
-            })
+            await applyCreditChange({
+                userId,
+                amount: 5,
+                type: "generation_refund",
+                description: "Refund: failed image generation",
+                externalId: `refund:${chargeId}`,
+                projectId: tempProjectId || undefined,
+            });
         }
+        await createInAppNotification({
+            userId,
+            preference: "generationFailed",
+            title: "Image generation failed",
+            message: "Your generation failed and the credits were refunded when applicable.",
+            href: tempProjectId ? `/result/${tempProjectId}` : "/my-generation",
+        });
         Sentry.captureException(error);
         console.log(error)
         res.status(500).json({ message: error.message });
@@ -208,42 +247,35 @@ export const createVideo = async (req: Request, res: Response) => {
 
     const { userId } = req.auth();
     const { projectId } = req.body as { projectId: string };
-    let isCreditDeducted = false;
-
-    const user = await prisma.user.findUnique({
-        where: { id: userId }
-    })
-
-    if (!user || user.credits < 10) {
-        return res.status(401).json({ message: 'Insufficient credits' });
+    if (typeof projectId !== "string" || projectId.length > 200) {
+        return res.status(400).json({ message: "Invalid project id" });
     }
 
-    // Deduct 10 credits for video generation
-    await prisma.user.update({
-        where: { id: userId },
-        data: { credits: { decrement: 10 } }
-    }).then(() => {
-        isCreditDeducted = true;
-    })
+    const project = await prisma.project.findFirst({ where: { id: projectId, userId } });
+    if (!project) return res.status(404).json({ message: 'Project not found' });
+    if (project.isGenerating) return res.status(409).json({ message: 'A generation is already in progress' });
+    if (project.generatedVideo) return res.status(409).json({ message: 'Video already generated' });
+    if (!project.generatedImage) return res.status(400).json({ message: 'Generated image not found' });
+
+    const chargeId = `generation:video:${randomUUID()}`;
+    let isCreditDeducted = false;
+    try {
+        isCreditDeducted = await applyCreditChange({
+            userId,
+            projectId,
+            amount: -10,
+            type: "video_generation",
+            description: "AI video generation",
+            externalId: chargeId,
+        });
+    } catch (error) {
+        Sentry.captureException(error);
+        return res.status(500).json({ message: "Unable to update credit balance" });
+    }
+    if (!isCreditDeducted) return res.status(402).json({ message: 'Insufficient credits' });
 
     try {
-
-        const project = await prisma.project.findUnique({
-            where: { id: projectId, userId },
-            include: { user: true }
-        })
-
-        if (!project) {
-            return res.status(404).json({ message: 'Project not found' });
-        }
-
-        if (project.isGenerating) {
-            return res.status(400).json({ message: 'A generation is already in progress' });
-        }
-
-        if (project.generatedVideo) {
-            return res.status(404).json({ message: 'Video already generated' });
-        }
+        const settings = await prisma.userSettings.findUnique({ where: { userId } });
 
         await prisma.project.update({
             where: { id: projectId },
@@ -252,16 +284,16 @@ export const createVideo = async (req: Request, res: Response) => {
 
         const prompt = ` Make the person showcase the product which is ${project.productName} ${project.productDescription && `and Product Description: ${project.productDescription}`}`
 
-        const model = 'veo-3.1-generate-preview';
-
-        if (!project.generatedImage) {
-            throw new Error('Generated image not found');
-        }
+        const model = settings?.defaultVideoModel || 'veo-3.1-generate-preview';
 
         const image = await axios.get(project.generatedImage, { responseType: 'arraybuffer' });
 
         const imageBytes: any = Buffer.from(image.data)
         const { maxVideoQuality } = await getVideoEntitlement(userId);
+        const requestedQuality = settings?.defaultVideoQuality || "720p";
+        const generationResolution = requestedQuality === "1080p" && maxVideoQuality === "1080p"
+            ? "1080p"
+            : "720p";
         let operation: any = await ai.models.generateVideos({
             model,
             prompt,
@@ -272,7 +304,8 @@ export const createVideo = async (req: Request, res: Response) => {
             config: {
                 aspectRatio: project?.aspectRatio || '9:16',
                 numberOfVideos: 1,
-                resolution: maxVideoQuality === '1080p' ? '1080p' : '720p',
+                resolution: generationResolution,
+                durationSeconds: project.targetLength,
             }
         })
 
@@ -314,10 +347,18 @@ export const createVideo = async (req: Request, res: Response) => {
             where: { id: project.id },
             data: {
                 generatedVideo: uplaodResult.secure_url,
+                generatedVideoBytes: uplaodResult.bytes,
                 isGenerating: false
             }
         })
 
+        await createInAppNotification({
+            userId,
+            preference: "generationCompleted",
+            title: "Video generation complete",
+            message: `${project.name} is ready to view`,
+            href: `/result/${project.id}`,
+        });
         // Remove video file from disk after uplaod
         fs.unlinkSync(filepath);
 
@@ -333,16 +374,47 @@ export const createVideo = async (req: Request, res: Response) => {
             data: { isGenerating: false, error: error.message }
         })
         if (isCreditDeducted) {
-            // add credit back
-            await prisma.user.update({
-                where: { id: userId },
-                data: { credits: { increment: 10 } }
+            await applyCreditChange({
+                userId,
+                projectId,
+                amount: 10,
+                type: "generation_refund",
+                description: "Refund: failed video generation",
+                externalId: `refund:${chargeId}`,
             })
         }
+        await createInAppNotification({
+            userId,
+            preference: "generationFailed",
+            title: "Video generation failed",
+            message: "Your video generation failed and credits were refunded when applicable.",
+            href: `/result/${projectId}`,
+        });
         Sentry.captureException(error);
         res.status(500).json({ message: error.message });
     }
 }
+
+const getCloudinaryImagePublicId = (imageUrl: string): string | null => {
+    try {
+        const parsed = new URL(imageUrl);
+        if (parsed.protocol !== "https:" || parsed.hostname !== "res.cloudinary.com") return null;
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        const imageIndex = parts.indexOf("image");
+        if (imageIndex < 0 || parts[imageIndex + 1] !== "upload") return null;
+        const deliveryParts = parts.slice(imageIndex + 2);
+        const versionIndex = deliveryParts.findIndex((part) => /^v\d+$/.test(part));
+        if (versionIndex >= 0) deliveryParts.splice(0, versionIndex + 1);
+        if (!deliveryParts.length) return null;
+        const filename = deliveryParts[deliveryParts.length - 1];
+        if (!/\.(png|jpe?g|webp|gif)$/i.test(filename)) return null;
+        deliveryParts[deliveryParts.length - 1] = filename.replace(/\.(png|jpe?g|webp|gif)$/i, "");
+        const publicId = deliveryParts.join("/");
+        return publicId && !publicId.includes("..") ? publicId : null;
+    } catch {
+        return null;
+    }
+};
 
 const getCloudinaryVideoPublicId = (videoUrl: string): string | null => {
     try {
@@ -368,7 +440,7 @@ const getCloudinaryVideoPublicId = (videoUrl: string): string | null => {
 };
 
 const getTargetDimensions = (aspectRatio: string, quality: VideoQuality) => {
-    const maxSide = quality === "1080p" ? 1080 : 480;
+    const maxSide = quality === "1080p" ? 1080 : quality === "720p" ? 720 : 480;
     const [widthRatio, heightRatio] = aspectRatio.split(":").map(Number);
     if (!Number.isFinite(widthRatio) || !Number.isFinite(heightRatio) ||
         widthRatio <= 0 || heightRatio <= 0) {
@@ -389,19 +461,53 @@ export const getProjectDownload = async (req: Request, res: Response) => {
             return res.status(400).json({ message: "Invalid project id" });
         }
 
-        const quality = req.query.quality;
-        if (quality !== "480p" && quality !== "1080p") {
-            return res.status(400).json({ message: "Quality must be 480p or 1080p" });
-        }
+        const media = req.query.media === "image" ? "image" : "video";
         const project = await prisma.project.findFirst({
             where: {
                 id: projectId,
                 OR: [{ isPublished: true }, { userId }],
             },
-            select: { id: true, userId: true, generatedVideo: true, aspectRatio: true },
+            select: {
+                id: true,
+                userId: true,
+                generatedImage: true,
+                generatedVideo: true,
+                aspectRatio: true,
+                user: { select: { settings: { select: { profileVisibility: true, allowDownloads: true, watermarkEnabled: true } } } },
+            },
         });
-        if (!project || !project.generatedVideo) {
-            return res.status(404).json({ message: "Published video not found" });
+        if (!project) return res.status(404).json({ message: "Published project not found" });
+        if (project.userId !== userId && project.user.settings?.profileVisibility === "private") {
+            return res.status(404).json({ message: "Published project not found" });
+        }
+        if (project.userId !== userId && project.user.settings?.allowDownloads === false) {
+            return res.status(403).json({ message: "This creator has disabled downloads" });
+        }
+
+        if (media === "image") {
+            if (!project.generatedImage) return res.status(404).json({ message: "Generated image not found" });
+            const format = req.query.format;
+            if (format !== "png" && format !== "jpg") {
+                return res.status(400).json({ message: "Image format must be png or jpg" });
+            }
+            const publicId = getCloudinaryImagePublicId(project.generatedImage);
+            if (!publicId) return res.status(422).json({ message: "Image does not have a supported Cloudinary URL" });
+            const watermark = project.user.settings?.watermarkEnabled
+                ? [{ overlay: { font_family: "Arial", font_size: 28, text: "UGC.AI" }, gravity: "south_east", opacity: 60, x: 20, y: 20 }]
+                : [];
+            const url = cloudinary.url(publicId, {
+                resource_type: "image",
+                secure: true,
+                format,
+                transformation: [...watermark, { quality: "auto:best" }, { flags: "attachment" }],
+            });
+            return res.json({ url, format });
+        }
+
+        if (!project.generatedVideo) return res.status(404).json({ message: "Generated video not found" });
+        const quality = req.query.quality;
+        if (quality !== "480p" && quality !== "720p" && quality !== "1080p") {
+            return res.status(400).json({ message: "Quality must be 480p, 720p, or 1080p" });
         }
 
         const { maxVideoQuality } = await getVideoEntitlement(userId);
@@ -422,6 +528,9 @@ export const getProjectDownload = async (req: Request, res: Response) => {
             secure: true,
             transformation: [
                 { ...dimensions, crop: quality === "1080p" ? "scale" : "limit" },
+                ...(project.user.settings?.watermarkEnabled
+                    ? [{ overlay: { font_family: "Arial", font_size: 28, text: "UGC.AI" }, gravity: "south_east", opacity: 60, x: 20, y: 20 }]
+                    : []),
                 { quality: "auto:good" },
                 { fetch_format: "mp4" },
                 { flags: "attachment" },
@@ -450,6 +559,12 @@ export const deleteProject = async (req: Request, res: Response) => {
             return res.status(404).json({ message: 'Project not found' });
         }
 
+        await deleteCloudinaryAssets([
+            ...project.uploadedImages,
+            project.generatedImage,
+            project.generatedVideo,
+            project.generatedAudio,
+        ]);
         await prisma.project.delete({
             where: { id: projectId },
         })

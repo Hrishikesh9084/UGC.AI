@@ -1,5 +1,6 @@
 import * as Sentry from "@sentry/node";
 import { prisma } from "../configs/prisma.js";
+import { createInAppNotification } from "../services/notifications.js";
 const publicProjectSelect = {
     id: true,
     name: true,
@@ -24,6 +25,18 @@ const publicProjectSelect = {
             name: true,
             image: true,
             isVerified: true,
+            settings: {
+                select: {
+                    profileVisibility: true,
+                    creatorBio: true,
+                    creatorPortfolioUrl: true,
+                    creatorSocialLinks: true,
+                    allowComments: true,
+                    allowFollowers: true,
+                    allowReposts: true,
+                    allowDownloads: true,
+                },
+            },
         },
     },
     _count: {
@@ -74,19 +87,46 @@ async function addCommunityMetrics(projects, userId) {
     const likedIds = new Set(likes.map((like) => like.projectId));
     const bookmarkedIds = new Set(bookmarks.map((bookmark) => bookmark.projectId));
     const repostedIds = new Set(reposts.map((repost) => repost.projectId));
-    return projects.map(({ _count, ...project }) => ({
-        ...project,
-        likeCount: _count.likes,
-        bookmarkCount: _count.bookmarks,
-        viewCount: _count.views,
-        commentCount: _count.comments,
-        repostCount: _count.reposts,
-        ...(userId ? {
-            likedByMe: likedIds.has(project.id),
-            bookmarkedByMe: bookmarkedIds.has(project.id),
-            repostedByMe: repostedIds.has(project.id),
-        } : {}),
-    }));
+    return projects.map(({ _count, ...project }) => {
+        const { settings, ...creator } = project.user;
+        return {
+            ...project,
+            user: {
+                ...creator,
+                bio: settings?.creatorBio || "",
+                portfolioUrl: settings?.creatorPortfolioUrl || "",
+                socialLinks: settings?.creatorSocialLinks || {},
+            },
+            likeCount: _count.likes,
+            bookmarkCount: _count.bookmarks,
+            viewCount: _count.views,
+            commentCount: _count.comments,
+            repostCount: _count.reposts,
+            ...(userId ? {
+                likedByMe: likedIds.has(project.id),
+                bookmarkedByMe: bookmarkedIds.has(project.id),
+                repostedByMe: repostedIds.has(project.id),
+            } : {}),
+        };
+    });
+}
+async function filterVisibleProjects(projects, viewerId) {
+    let visibleProjects = projects.filter((project) => project.user.settings?.profileVisibility !== "private");
+    if (!viewerId || !visibleProjects.length)
+        return visibleProjects;
+    const creatorIds = [...new Set(visibleProjects.map((project) => project.userId))];
+    const blocks = await prisma.userBlock.findMany({
+        where: {
+            OR: [
+                { blockerId: viewerId, blockedId: { in: creatorIds } },
+                { blockedId: viewerId, blockerId: { in: creatorIds } },
+            ],
+        },
+        select: { blockerId: true, blockedId: true },
+    });
+    const hiddenIds = new Set(blocks.flatMap((block) => [block.blockerId, block.blockedId]));
+    visibleProjects = visibleProjects.filter((project) => !hiddenIds.has(project.userId));
+    return visibleProjects;
 }
 function isConflict(error) {
     const code = error?.code;
@@ -95,6 +135,17 @@ function isConflict(error) {
 function serverError(res, error) {
     Sentry.captureException(error);
     return res.status(500).json({ message: "Internal server error" });
+}
+async function usersHaveBlock(userA, userB) {
+    return Boolean(await prisma.userBlock.findFirst({
+        where: {
+            OR: [
+                { blockerId: userA, blockedId: userB },
+                { blockerId: userB, blockedId: userA },
+            ],
+        },
+        select: { blockerId: true },
+    }));
 }
 export const getAllPublishedProjects = async (req, res) => {
     try {
@@ -129,7 +180,9 @@ export const getAllPublishedProjects = async (req, res) => {
                 ? [{ likes: { _count: "desc" } }, { createdAt: "desc" }]
                 : { createdAt: "desc" },
         });
-        res.json({ projects: await addCommunityMetrics(projects, getOptionalUserId(req)) });
+        const viewerId = getOptionalUserId(req);
+        const visibleProjects = await filterVisibleProjects(projects, viewerId);
+        res.json({ projects: await addCommunityMetrics(visibleProjects, viewerId) });
     }
     catch (error) {
         return serverError(res, error);
@@ -145,7 +198,8 @@ export const getReels = async (req, res) => {
             select: publicProjectSelect,
             orderBy: { createdAt: "desc" },
         });
-        res.json({ projects: await addCommunityMetrics(projects, userId) });
+        const visibleProjects = await filterVisibleProjects(projects, userId);
+        res.json({ projects: await addCommunityMetrics(visibleProjects, userId) });
     }
     catch (error) {
         return serverError(res, error);
@@ -164,6 +218,9 @@ export const getPublishedProjectById = async (req, res) => {
         if (!project) {
             return res.status(404).json({ message: "Published project not found" });
         }
+        if (project.user.settings?.profileVisibility === "private") {
+            return res.status(404).json({ message: "Published project not found" });
+        }
         await prisma.projectView.create({ data: { projectId } });
         const metrics = await addCommunityMetrics([project], getOptionalUserId(req));
         metrics[0].viewCount = await prisma.projectView.count({ where: { projectId } });
@@ -180,10 +237,16 @@ export const getProjectComments = async (req, res) => {
     try {
         const project = await prisma.project.findFirst({
             where: { id: projectId, isPublished: true },
-            select: { id: true },
+            select: { id: true, userId: true, user: { select: { settings: { select: { allowComments: true } } } } },
         });
         if (!project)
             return res.status(404).json({ message: "Published project not found" });
+        const viewerId = getOptionalUserId(req);
+        if (viewerId && await usersHaveBlock(viewerId, project.userId)) {
+            return res.status(404).json({ message: "Published project not found" });
+        }
+        if (project.user.settings?.allowComments === false)
+            return res.json({ comments: [] });
         const comments = await prisma.projectComment.findMany({
             where: { projectId },
             orderBy: { createdAt: "asc" },
@@ -214,10 +277,16 @@ export const createProjectComment = async (req, res) => {
     try {
         const project = await prisma.project.findFirst({
             where: { id: projectId, isPublished: true },
-            select: { id: true },
+            select: { id: true, userId: true, user: { select: { settings: { select: { allowComments: true } } } } },
         });
         if (!project)
             return res.status(404).json({ message: "Published project not found" });
+        if (await usersHaveBlock(userId, project.userId)) {
+            return res.status(404).json({ message: "Published project not found" });
+        }
+        if (project.user.settings?.allowComments === false) {
+            return res.status(403).json({ message: "Comments are disabled for this creator" });
+        }
         const comment = await prisma.projectComment.create({
             data: { projectId, userId, content: content.trim() },
             select: {
@@ -227,6 +296,15 @@ export const createProjectComment = async (req, res) => {
                 user: { select: { id: true, name: true, image: true, isVerified: true } },
             },
         });
+        if (project.userId !== userId) {
+            await createInAppNotification({
+                userId: project.userId,
+                preference: "newComments",
+                title: "New comment",
+                message: `${comment.user.name || "A creator"} commented on your project`,
+                href: `/result/${projectId}`,
+            });
+        }
         res.status(201).json({ comment });
     }
     catch (error) {
@@ -243,10 +321,20 @@ export const toggleProjectRepost = async (req, res) => {
     try {
         const project = await prisma.project.findFirst({
             where: { id: projectId, isPublished: true },
-            select: { id: true },
+            select: {
+                id: true,
+                userId: true,
+                user: { select: { settings: { select: { allowReposts: true } } } },
+            },
         });
         if (!project)
             return res.status(404).json({ message: "Published project not found" });
+        if (await usersHaveBlock(userId, project.userId)) {
+            return res.status(404).json({ message: "Published project not found" });
+        }
+        if (project.user.settings?.allowReposts === false) {
+            return res.status(403).json({ message: "Reposts are disabled for this creator" });
+        }
         const reposted = await prisma.$transaction(async (tx) => {
             const existing = await tx.projectRepost.findUnique({
                 where: { userId_projectId: { userId, projectId } },
@@ -260,6 +348,15 @@ export const toggleProjectRepost = async (req, res) => {
             await tx.projectRepost.create({ data: { userId, projectId } });
             return true;
         }, { isolationLevel: "Serializable" });
+        if (reposted && project.userId !== userId) {
+            await createInAppNotification({
+                userId: project.userId,
+                preference: "newReposts",
+                title: "Your project was reposted",
+                message: "A creator reposted your project",
+                href: `/result/${projectId}`,
+            });
+        }
         const repostCount = await prisma.projectRepost.count({ where: { projectId } });
         res.json({ reposted, repostCount });
     }
@@ -279,10 +376,13 @@ export const toggleProjectLike = async (req, res) => {
             return res.status(400).json({ message: "Invalid project id" });
         const project = await prisma.project.findFirst({
             where: { id: projectId, isPublished: true },
-            select: { id: true },
+            select: { id: true, userId: true },
         });
         if (!project)
             return res.status(404).json({ message: "Published project not found" });
+        if (await usersHaveBlock(userId, project.userId)) {
+            return res.status(404).json({ message: "Published project not found" });
+        }
         const liked = await prisma.$transaction(async (tx) => {
             const existing = await tx.projectLike.findUnique({
                 where: { userId_projectId: { userId, projectId } },
@@ -294,6 +394,15 @@ export const toggleProjectLike = async (req, res) => {
             await tx.projectLike.create({ data: { userId, projectId } });
             return true;
         }, { isolationLevel: "Serializable" });
+        if (liked && project.userId !== userId) {
+            await createInAppNotification({
+                userId: project.userId,
+                preference: "newLikes",
+                title: "New like",
+                message: "A creator liked your project",
+                href: `/result/${projectId}`,
+            });
+        }
         const likeCount = await prisma.projectLike.count({ where: { projectId } });
         res.json({ liked, likeCount });
     }
@@ -313,10 +422,13 @@ export const toggleProjectBookmark = async (req, res) => {
             return res.status(400).json({ message: "Invalid project id" });
         const project = await prisma.project.findFirst({
             where: { id: projectId, isPublished: true },
-            select: { id: true },
+            select: { id: true, userId: true },
         });
         if (!project)
             return res.status(404).json({ message: "Published project not found" });
+        if (await usersHaveBlock(userId, project.userId)) {
+            return res.status(404).json({ message: "Published project not found" });
+        }
         const bookmarked = await prisma.$transaction(async (tx) => {
             const existing = await tx.projectBookmark.findUnique({
                 where: { userId_projectId: { userId, projectId } },
@@ -465,6 +577,14 @@ export const getPublicUserProfile = async (req, res) => {
                     name: true,
                     image: true,
                     isVerified: true,
+                    settings: {
+                        select: {
+                            profileVisibility: true,
+                            creatorBio: true,
+                            creatorPortfolioUrl: true,
+                            creatorSocialLinks: true,
+                        },
+                    },
                     _count: { select: { followers: true, following: true } },
                 },
             }),
@@ -477,15 +597,26 @@ export const getPublicUserProfile = async (req, res) => {
         if (!profile)
             return res.status(404).json({ message: "User not found" });
         const viewerId = getOptionalUserId(req);
+        if (viewerId && viewerId !== userId && await usersHaveBlock(viewerId, userId)) {
+            return res.status(404).json({ message: "User not found" });
+        }
+        if (profile.settings?.profileVisibility === "private" && viewerId !== userId) {
+            return res.status(404).json({ message: "User not found" });
+        }
         const isFollowing = viewerId && viewerId !== userId
             ? Boolean(await prisma.userFollow.findUnique({
                 where: { followerId_followingId: { followerId: viewerId, followingId: userId } },
                 select: { followerId: true },
             }))
             : false;
-        const { _count, ...user } = profile;
+        const { _count, settings, ...user } = profile;
         res.json({
-            user,
+            user: {
+                ...user,
+                bio: settings?.creatorBio || "",
+                portfolioUrl: settings?.creatorPortfolioUrl || "",
+                socialLinks: settings?.creatorSocialLinks || {},
+            },
             projects: await addCommunityMetrics(projects, viewerId),
             followerCount: _count.followers,
             followingCount: _count.following,
@@ -509,10 +640,30 @@ export const toggleUserFollow = async (req, res) => {
     try {
         const user = await prisma.user.findUnique({
             where: { id: followingId },
-            select: { id: true },
+            select: {
+                id: true,
+                settings: { select: { profileVisibility: true, allowFollowers: true } },
+            },
         });
         if (!user)
             return res.status(404).json({ message: "User not found" });
+        if (user.settings?.profileVisibility === "private") {
+            return res.status(403).json({ message: "This creator's profile is private" });
+        }
+        if (user.settings?.allowFollowers === false) {
+            return res.status(403).json({ message: "This creator is not accepting followers" });
+        }
+        const blocked = await prisma.userBlock.findFirst({
+            where: {
+                OR: [
+                    { blockerId: followerId, blockedId: followingId },
+                    { blockerId: followingId, blockedId: followerId },
+                ],
+            },
+            select: { blockerId: true },
+        });
+        if (blocked)
+            return res.status(403).json({ message: "Follow is not available" });
         const following = await prisma.$transaction(async (tx) => {
             const existing = await tx.userFollow.findUnique({
                 where: { followerId_followingId: { followerId, followingId } },
@@ -526,6 +677,15 @@ export const toggleUserFollow = async (req, res) => {
             await tx.userFollow.create({ data: { followerId, followingId } });
             return true;
         }, { isolationLevel: "Serializable" });
+        if (following) {
+            await createInAppNotification({
+                userId: followingId,
+                preference: "newFollowers",
+                title: "New follower",
+                message: "A creator started following you",
+                href: `/creator/${followerId}`,
+            });
+        }
         const followerCount = await prisma.userFollow.count({ where: { followingId } });
         res.json({ following, followerCount });
     }

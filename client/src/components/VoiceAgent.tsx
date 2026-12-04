@@ -22,7 +22,7 @@ interface Agent {
 }
 
 const VoiceAgentContent = () => {
-    const { userId } = useAuth();
+    const { userId, getToken } = useAuth();
     const [agents, setAgents] = useState<Agent[]>([]);
     const [view, setView] = useState<'list' | 'form'>('list');
     const [editingId, setEditingId] = useState<string | null>(null);
@@ -45,7 +45,10 @@ const VoiceAgentContent = () => {
         if (!userId) return;
         setIsLoadingAgents(true);
         try {
-            const res = await api.get('/api/voice-agent/list', { params: { userId } });
+            const token = await getToken();
+            const res = await api.get('/api/voice-agent/list', {
+                headers: { Authorization: `Bearer ${token}` },
+            });
             if (res.data.success) {
                 setAgents(res.data.agents);
             }
@@ -59,17 +62,20 @@ const VoiceAgentContent = () => {
 
     useEffect(() => {
         fetchAgents();
-    }, [userId]);
+    }, [getToken, userId]);
 
     const handleTestVoice = async () => {
         if (!testText) return;
         setIsPlaying(true);
         try {
+            const token = await getToken();
             const response = await api.post('/api/voice-agent/generate-speech', {
                 text: testText,
                 voiceURI: selectedVoice,
                 pitch,
                 rate
+            }, {
+                headers: { Authorization: `Bearer ${token}` },
             });
 
             if (response.data.success && response.data.audioContent) {
@@ -95,6 +101,7 @@ const VoiceAgentContent = () => {
 
         setIsSaving(true);
         try {
+            const token = await getToken();
             let finalVoiceURI = selectedVoice;
 
             if (voiceType === 'clone') {
@@ -110,7 +117,9 @@ const VoiceAgentContent = () => {
                 formData.append('audio', audioFile);
                 if (description) formData.append('description', description);
 
-                const cloneRes = await api.post('/api/voice-agent/clone-voice', formData);
+                const cloneRes = await api.post('/api/voice-agent/clone-voice', formData, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
 
                 if (cloneRes.data.success) {
                     finalVoiceURI = cloneRes.data.voiceId;
@@ -122,13 +131,17 @@ const VoiceAgentContent = () => {
                 }
             }
 
-            const payload = { name, description, voiceURI: finalVoiceURI, pitch, rate, userId };
+            const payload = { name, description, voiceURI: finalVoiceURI, pitch, rate };
             
             if (editingId) {
-                await api.put(`/api/voice-agent/${editingId}`, payload);
+                await api.put(`/api/voice-agent/${editingId}`, payload, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
                 toast.success("Voice agent updated!");
             } else {
-                await api.post('/api/voice-agent/create', payload);
+                await api.post('/api/voice-agent/create', payload, {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
                 toast.success("Voice agent created!");
             }
             
@@ -146,7 +159,10 @@ const VoiceAgentContent = () => {
     const handleDelete = async (id: string) => {
         if (!confirm("Are you sure you want to delete this agent?")) return;
         try {
-            await api.delete(`/api/voice-agent/${id}`, { params: { userId } });
+            const token = await getToken();
+            await api.delete(`/api/voice-agent/${id}`, {
+                headers: { Authorization: `Bearer ${token}` },
+            });
             toast.success("Agent deleted.");
             fetchAgents();
         } catch (error) {

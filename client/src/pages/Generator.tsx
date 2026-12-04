@@ -12,6 +12,7 @@ import { useAuth, useUser } from "@clerk/clerk-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../configs/axios";
+import { useSettings } from "../contexts/settingsStore";
 
 interface VoiceAgent {
   id: string;
@@ -25,13 +26,14 @@ const Generator = () => {
   const { user } = useUser();
   const { getToken, userId } = useAuth();
   const navigate = useNavigate();
+  const { settings, loading: settingsLoading } = useSettings();
   const [searchParams] = useSearchParams();
   const remixId = searchParams.get("remix");
 
   const [name, setName] = useState("");
   const [productName, setProductName] = useState("");
   const [productDescription, setProductDescription] = useState("");
-  const [aspectRatio, setAspectRatio] = useState("9:16");
+  const [aspectRatio, setAspectRatio] = useState(settings.defaultAspectRatio);
 
   const [productImage, setProductImage] = useState<File | null>(null);
   const [modelImage, setModelImage] = useState<File | null>(null);
@@ -46,6 +48,13 @@ const Generator = () => {
   const [voiceScript, setVoiceScript] = useState("");
   const [generatedAudio, setGeneratedAudio] = useState("");
   const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
+
+  useEffect(() => {
+    if (!settingsLoading && !remixId) {
+      setAspectRatio(settings.defaultAspectRatio);
+      setSelectedAgentId(settings.defaultVoiceAgentId);
+    }
+  }, [remixId, settings.defaultAspectRatio, settings.defaultVoiceAgentId, settingsLoading]);
 
   useEffect(() => {
     if (!remixId) return;
@@ -74,10 +83,14 @@ const Generator = () => {
       if (!userId) return;
 
       try {
-        const res = await api.get("/api/voice-agent/list", { params: { userId } });
+        const token = await getToken();
+        const res = await api.get("/api/voice-agent/list", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
 
         if (res.data.success) {
           setVoiceAgents(res.data.agents);
+          if (settings.defaultVoiceAgentId) setSelectedAgentId(settings.defaultVoiceAgentId);
         }
       } catch (error) {
         console.error("Failed to fetch agents:", error);
@@ -85,7 +98,7 @@ const Generator = () => {
     };
 
     fetchAgents();
-  }, [userId]);
+  }, [getToken, settings.defaultVoiceAgentId, userId]);
 
   const handleGenerateAudioPreview = async () => {
     if (!selectedAgentId || !voiceScript) {
@@ -101,14 +114,18 @@ const Generator = () => {
 
     try {
       setIsGeneratingAudio(true);
+      const token = await getToken();
 
       const response = await api.post(
         "/api/voice-agent/generate-speech",
         {
           text: voiceScript,
           voiceURI: agent.voiceURI,
-          pitch: agent.pitch,
-          rate: agent.rate,
+          pitch: settings.defaultVoicePitch,
+          rate: settings.defaultVoiceRate,
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
         }
       );
 
@@ -179,6 +196,8 @@ const Generator = () => {
       formData.append("userPrompt", userPrompt);
       formData.append("aspectRatio", aspectRatio);
       formData.append("voiceScript", voiceScript);
+      formData.append("targetLength", String(settings.defaultVideoDuration));
+      formData.append("captions", settings.autoGenerateCaptions ? voiceScript : "");
 
       formData.append("images", productImage);
       formData.append("images", modelImage);

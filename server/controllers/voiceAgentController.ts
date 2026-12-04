@@ -4,7 +4,8 @@ import * as Sentry from "@sentry/node";
 
 export const createVoiceAgent = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { name, voiceURI, pitch, rate, description, userId } = req.body;
+        const { name, voiceURI, pitch, rate, description } = req.body;
+        const userId = req.auth().userId;
 
         if (!name || !voiceURI || !userId) {
             res.status(400).json({ success: false, message: 'Missing required fields' });
@@ -38,17 +39,41 @@ import * as googleTTS from 'google-tts-api';
 export const generateSpeech = async (req: Request, res: Response): Promise<void> => {
     try {
         const { text, voiceURI, pitch, rate } = req.body;
+        const userId = req.auth().userId;
 
+        if (!userId) {
+            res.status(401).json({ success: false, message: 'Unauthorized' });
+            return;
+        }
         if (!text || !voiceURI) {
             res.status(400).json({ success: false, message: 'Missing text or voiceURI' });
             return;
         }
 
         const isHuggingFace = voiceURI.startsWith('hf_');
+        const isElevenLabs = !voiceURI.includes('-') && voiceURI.length > 10 && !isHuggingFace;
+        const settings = await prisma.userSettings.findUnique({
+            where: { userId },
+            select: { enabledServices: true },
+        });
+        const enabledServices = settings?.enabledServices as Record<string, boolean>;
+        const serviceEnabled = isHuggingFace
+            ? enabledServices?.huggingFace !== false
+            : isElevenLabs
+                ? enabledServices?.elevenLabs !== false
+                : enabledServices?.googleTts !== false;
+        if (!serviceEnabled) {
+            res.status(403).json({ success: false, message: 'This speech provider is disabled in your settings' });
+            return;
+        }
 
         if (isHuggingFace) {
             // Hugging Face TTS Integration
-            const HUGGINGFACE_API_KEY = process.env.HUGGINGFACE_API_KEY || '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';
+            const HUGGINGFACE_API_KEY = process.env.HUGGINGFACE_API_KEY;
+            if (!HUGGINGFACE_API_KEY) {
+                res.status(503).json({ success: false, message: 'Hugging Face TTS is not configured' });
+                return;
+            }
             
             // Map the frontend identifier to the actual Hugging Face model
             let modelName = 'espnet/kan-bayashi_ljspeech_vits'; // default fallback
@@ -73,19 +98,18 @@ export const generateSpeech = async (req: Request, res: Response): Promise<void>
                 return;
             } catch (hfError: unknown) {
                 console.error("Hugging Face API Error:", hfError);
-                // Fallback to Google if HF fails (e.g., model loading or rate limit)
-                console.log("Falling back to Google TTS...");
+                if (enabledServices?.googleTts === false) {
+                    res.status(502).json({ success: false, message: 'Hugging Face TTS failed and Google TTS fallback is disabled' });
+                    return;
+                }
             }
         }
-
-        // ElevenLabs voice IDs are alphanumeric strings usually 20-21 characters long.
-        const isElevenLabs = !voiceURI.includes('-') && voiceURI.length > 10 && !isHuggingFace;
 
         if (isElevenLabs) {
             // ElevenLabs TTS (Custom Cloned Voices & Premium Default Voices)
             const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
             if (!ELEVENLABS_API_KEY) {
-                res.status(400).json({ success: false, message: "ELEVENLABS_API_KEY is not set in backend. Please set it to use voice cloning." });
+                res.status(503).json({ success: false, message: "ElevenLabs is not configured" });
                 return;
             }
 
@@ -150,15 +174,30 @@ export const cloneVoice = async (req: Request, res: Response): Promise<void> => 
     try {
         const { name, description } = req.body;
         const file = req.file;
+        const userId = req.auth().userId;
 
+        if (!userId) {
+            res.status(401).json({ success: false, message: 'Unauthorized' });
+            return;
+        }
         if (!name || !file) {
             res.status(400).json({ success: false, message: 'Missing name or audio file' });
             return;
         }
 
+        const settings = await prisma.userSettings.findUnique({
+            where: { userId },
+            select: { enabledServices: true },
+        });
+        const enabledServices = settings?.enabledServices as Record<string, boolean>;
+        if (enabledServices?.elevenLabs === false) {
+            res.status(403).json({ success: false, message: 'ElevenLabs is disabled in your settings' });
+            return;
+        }
         const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
         if (!ELEVENLABS_API_KEY) {
-            throw new Error("ELEVENLABS_API_KEY is not set in backend environment variables.");
+            res.status(503).json({ success: false, message: 'ElevenLabs is not configured' });
+            return;
         }
 
         const formData = new FormData();
@@ -205,9 +244,8 @@ export const updateVoiceAgent = async (req: Request, res: Response): Promise<voi
             pitch?: string | number;
             rate?: string | number;
             description?: string;
-            userId?: string;
         };
-        const userId = body.userId;
+        const userId = req.auth().userId;
 
         if (!id || !userId) {
             res.status(400).json({ success: false, message: 'Missing required fields' });
@@ -243,8 +281,7 @@ export const updateVoiceAgent = async (req: Request, res: Response): Promise<voi
 export const deleteVoiceAgent = async (req: Request, res: Response): Promise<void> => {
     try {
         const id = String(req.params.id);
-        const rawUserId = req.query.userId;
-        const userId = typeof rawUserId === 'string' ? rawUserId : undefined;
+        const userId = req.auth().userId;
 
         if (!id || !userId) {
             res.status(400).json({ success: false, message: 'Missing required fields' });
@@ -272,7 +309,7 @@ export const deleteVoiceAgent = async (req: Request, res: Response): Promise<voi
 
 export const getVoiceAgents = async (req: Request, res: Response): Promise<void> => {
     try {
-        const userId = req.query.userId as string;
+        const userId = req.auth().userId;
 
         if (!userId) {
             res.status(400).json({ success: false, message: 'Missing userId' });

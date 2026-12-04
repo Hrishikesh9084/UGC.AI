@@ -1,4 +1,4 @@
-import { DollarSign, GalleryHorizontalEnd, MenuIcon, ShieldCheck, SparkleIcon, XIcon } from "lucide-react";
+import { Bell, DollarSign, GalleryHorizontalEnd, MenuIcon, Settings, ShieldCheck, SparkleIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useClerk, useUser, UserButton, useAuth, } from "@clerk/clerk-react";
@@ -8,15 +8,19 @@ import toast from "react-hot-toast";
 
 export const Navbar = () => {
     const { user } = useUser();
+    const signedInUserId = user?.id;
     const { openSignIn, openSignUp } = useClerk();
     const navigate = useNavigate();
     const [isOpen, setIsOpen] = useState(false);
 
     const [credits, setCredits] = useState(0);
+    const [notificationState, setNotificationState] = useState<{ userId: string; unread: number } | null>(null);
+    const unreadNotifications = notificationState && notificationState.userId === signedInUserId
+        ? notificationState.unread
+        : 0;
     const [adminUserId, setAdminUserId] = useState<string | null>(null);
     const { pathname } = useLocation();
     const { getToken } = useAuth();
-    const signedInUserId = user?.id;
 
 
     const links = [
@@ -48,6 +52,33 @@ export const Navbar = () => {
         };
         void fetchCredits();
     }, [getToken, pathname, user])
+
+    useEffect(() => {
+        if (!signedInUserId) return;
+        let cancelled = false;
+        void (async () => {
+            try {
+                const token = await getToken();
+                const { data } = await api.get('/api/user/notifications', {
+                    headers: { Authorization: `Bearer ${token}` },
+                });
+                if (!cancelled) {
+                    setNotificationState({
+                        userId: signedInUserId,
+                        unread: data.notifications.filter((item: { readAt: string | null }) => !item.readAt).length,
+                    });
+                }
+            } catch (error: unknown) {
+                if (!cancelled) {
+                    const message = isAxiosError<{ message?: string }>(error)
+                        ? error.response?.data?.message || error.message
+                        : error instanceof Error ? error.message : 'Unable to load notifications';
+                    toast.error(message);
+                }
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [getToken, pathname, signedInUserId])
 
     useEffect(() => {
         let cancelled = false;
@@ -105,6 +136,15 @@ export const Navbar = () => {
                 ) : (
                     <div className="flex items-center gap-4">
 
+                        <button
+                            type="button"
+                            onClick={() => navigate('/settings?section=notifications')}
+                            className="relative flex size-9 items-center justify-center rounded-full text-gray-300 transition hover:bg-white/10 hover:text-white"
+                            aria-label={`Notifications${unreadNotifications ? `, ${unreadNotifications} unread` : ''}`}
+                        >
+                            <Bell className="size-4.5" />
+                            {unreadNotifications > 0 && <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-indigo-600 px-1 text-[10px] leading-4 text-white">{unreadNotifications}</span>}
+                        </button>
                         <button onClick={() => navigate('/plans')} className="text-sm text-gray-300 hover:text-white transition">
                             Credits: {credits}
                         </button>
@@ -123,6 +163,9 @@ export const Navbar = () => {
 
                             <UserButton.MenuItems>
                                 <UserButton.Action onClick={() => navigate('/plans')} label="Plans" labelIcon={<DollarSign size={14} />} />
+                            </UserButton.MenuItems>
+                            <UserButton.MenuItems>
+                                <UserButton.Action onClick={() => navigate('/settings')} label="Settings" labelIcon={<Settings size={14} />} />
                             </UserButton.MenuItems>
                             {signedInUserId === adminUserId && (
                                 <UserButton.MenuItems>

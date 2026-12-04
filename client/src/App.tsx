@@ -18,6 +18,7 @@ import { Toaster } from "react-hot-toast";
 import VoiceAgent from "./components/VoiceAgent";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import AdminUsers from "./pages/AdminUsers";
+import Settings from "./pages/Settings";
 // import BlobCursor from "./components/BlobCursor";
 
 export default function App() {
@@ -66,6 +67,7 @@ export default function App() {
                     <Route path='/collections' element={<Collections />} />
                     <Route path='/share/:projectId' element={<SharedProject />} />
                     <Route path='/plans' element={<Plans />} />
+                    <Route path='/settings' element={<Settings />} />
                     <Route path='/loading' element={<Loading />} />
                     <Route path='/privacy-policy' element={<PrivacyPolicy />} />
                 </Routes>

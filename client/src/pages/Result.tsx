@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth, useUser } from '@clerk/clerk-react'
 import api from '../configs/axios'
 import toast from 'react-hot-toast'
+import { useSettings } from '../contexts/settingsStore'
 
 const Result = () => {
 
@@ -12,6 +13,7 @@ const Result = () => {
     const { getToken } = useAuth()
     const { user, isLoaded } = useUser();
     const navigate = useNavigate();
+    const { settings } = useSettings();
 
     const [project, setProjectData] = useState<Project>({} as Project)
     const [loading, setLoading] = useState(true)
@@ -19,6 +21,7 @@ const Result = () => {
     const [isVideoMuted, setIsVideoMuted] = useState(true)
     const [captionsDraft, setCaptionsDraft] = useState('')
     const [isSavingCaptions, setIsSavingCaptions] = useState(false)
+    const [isSavingProject, setIsSavingProject] = useState(false)
     const [analytics, setAnalytics] = useState({ viewCount: 0, likeCount: 0, bookmarkCount: 0 })
 
     const fetchProjectData = async () => {
@@ -51,6 +54,23 @@ const Result = () => {
         } finally {
             setIsSavingCaptions(false)
         }
+
+    }
+
+    const saveProject = async () => {
+        setIsSavingProject(true)
+        try {
+            const token = await getToken()
+            await api.post(`/api/user/projects/${project.id}/save`, {}, {
+                headers: { Authorization: `Bearer ${token}` },
+            })
+            setProjectData((current) => ({ ...current, isSaved: true }))
+            toast.success('Generation saved to My Generations')
+        } catch (error: any) {
+            toast.error(error?.response?.data?.message || error.message || 'Unable to save generation')
+        } finally {
+            setIsSavingProject(false)
+        }
     }
 
     const downloadCaptions = () => {
@@ -80,6 +100,28 @@ const Result = () => {
         link.download = `${fileName}-captions.srt`
         link.click()
         window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    }
+
+    const downloadMedia = async (media: 'image' | 'video') => {
+        try {
+            const token = await getToken()
+            const format = settings.defaultExportFormat === 'jpg' ? 'jpg' : 'png'
+            const quality = settings.defaultVideoQuality
+            const { data } = await api.get(`/api/project/${project.id}/download`, {
+                params: media === 'image' ? { media, format } : { media, quality },
+                headers: { Authorization: `Bearer ${token}` },
+            })
+            const anchor = document.createElement('a')
+            anchor.href = data.url
+            anchor.download = `${(project.name || project.productName || 'ugc-media').replace(/[<>:"/\\|?*]+/g, '-')}.${media === 'image' ? format : 'mp4'}`
+            anchor.target = '_blank'
+            anchor.rel = 'noopener noreferrer'
+            document.body.appendChild(anchor)
+            anchor.click()
+            anchor.remove()
+        } catch (error: any) {
+            toast.error(error?.response?.data?.message || error.message || 'Unable to download media')
+        }
     }
 
     const handleGenerateVideo = async () => {
@@ -191,16 +233,19 @@ const Result = () => {
                         <div className='glass-panel p-6 rounded-2xl border border-white/10'>
                             <h3 className='text-xl font-semibold mb-4'>Actions</h3>
                             <div className='flex flex-col gap-3'>
-                                <a href={project.generatedImage} download>
-                                    <button disabled={!project.generatedImage}
-                                        className='w-full flex justify-center rounded-md py-3 disabled:opacity-50 disabled:cursor-not-allowed bg-indigo-700 gap-2'><ImageIcon className='size-4.5' /> Download Image
+                                {project.isSaved === false && (
+                                    <button type='button' onClick={() => void saveProject()} disabled={isSavingProject}
+                                        className='w-full flex justify-center rounded-md py-3 disabled:opacity-50 bg-indigo-700 gap-2'>
+                                        {isSavingProject ? <Loader2 className='size-4.5 animate-spin' /> : <Save className='size-4.5' />}
+                                        Save to My Generations
                                     </button>
-                                </a>
-                                <a href={project.generatedVideo} download>
-                                    <button disabled={!project.generatedVideo}
-                                        className='w-full flex justify-center rounded-md py-3 disabled:opacity-50 disabled:cursor-not-allowed bg-indigo-700 gap-2'><Video className='size-4.5' /> Download Video
-                                    </button>
-                                </a>
+                                )}
+                                <button type='button' onClick={() => void downloadMedia('image')} disabled={!project.generatedImage}
+                                    className='w-full flex justify-center rounded-md py-3 disabled:opacity-50 disabled:cursor-not-allowed bg-indigo-700 gap-2'><ImageIcon className='size-4.5' /> Download Image
+                                </button>
+                                <button type='button' onClick={() => void downloadMedia('video')} disabled={!project.generatedVideo}
+                                    className='w-full flex justify-center rounded-md py-3 disabled:opacity-50 disabled:cursor-not-allowed bg-indigo-700 gap-2'><Video className='size-4.5' /> Download Video
+                                </button>
                             </div>
                         </div>
                         {/* Generate video button */}

@@ -8,6 +8,7 @@ import { Clapperboard, Download, Heart, Loader2, LockKeyhole, MessageCircle, Pau
 import api from '../configs/axios'
 import toast from 'react-hot-toast'
 import VerifiedBadge from '../components/VerifiedBadge'
+import { useSettings } from '../contexts/settingsStore'
 
 type ReelComment = {
   id: string
@@ -239,6 +240,7 @@ const ReelCard = ({
   const { getToken, userId } = useAuth()
   const { openSignIn } = useClerk()
   const navigate = useNavigate()
+  const { settings } = useSettings()
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const [muted, setMuted] = useState(true)
   const [paused, setPaused] = useState(true)
@@ -310,7 +312,7 @@ const ReelCard = ({
     }
   }
 
-  const download = async (quality: '480p' | '1080p') => {
+  const download = async (quality: '480p' | '720p' | '1080p') => {
     if (!requireUser()) return
     try {
       const token = await getToken()
@@ -445,11 +447,14 @@ const ReelCard = ({
             {downloadOpen && (
               <div className='absolute bottom-0 right-14 z-30 w-48 overflow-hidden rounded-xl border border-white/10 bg-[#121212]/95 p-1 shadow-xl backdrop-blur-xl'>
                 <button type='button' onClick={() => void download('480p')} className='flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs text-gray-200 hover:bg-white/10'>
-                  <Download className='size-3.5' /> Download 480p
+                  <Download className='size-3.5' /> Download 480p {settings.defaultVideoQuality === '480p' ? '(default)' : ''}
+                </button>
+                <button type='button' onClick={() => void download('720p')} className='flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs text-gray-200 hover:bg-white/10'>
+                  <Download className='size-3.5' /> Download 720p {settings.defaultVideoQuality === '720p' ? '(default)' : ''}
                 </button>
                 {isPremium ? (
                   <button type='button' onClick={() => void download('1080p')} className='flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs text-gray-200 hover:bg-white/10'>
-                    <Download className='size-3.5' /> Download HD 1080p
+                    <Download className='size-3.5' /> Download HD 1080p {settings.defaultVideoQuality === '1080p' ? '(default)' : ''}
                   </button>
                 ) : (
                   <button type='button' onClick={() => navigate('/plans')} className='flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-xs text-indigo-200 hover:bg-indigo-500/10'>

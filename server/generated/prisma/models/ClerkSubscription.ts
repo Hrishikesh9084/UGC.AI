@@ -425,14 +425,6 @@ export type ClerkSubscriptionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.ClerkSubscriptionScalarWhereInput | Prisma.ClerkSubscriptionScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type ClerkSubscriptionCreateWithoutUserInput = {
   id: string
   clerkSubscriptionId?: string | null

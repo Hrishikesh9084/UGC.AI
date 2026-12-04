@@ -2,6 +2,9 @@ import { Request, Response } from "express";
 import { verifyWebhook } from "@clerk/express/webhooks";
 import { prisma } from "../configs/prisma.js";
 import * as Sentry from "@sentry/node";
+import { applyCreditChange } from "../services/credits.js";
+import { deleteCloudinaryAssets } from "../services/media.js";
+import { createInAppNotification } from "../services/notifications.js";
 
 const getDisplayName = (data: any) => {
     const firstName = (data?.first_name || '').trim();
@@ -180,6 +183,16 @@ const clerkWebhooks = async (req: Request, res: Response) => {
             }
 
             case "user.deleted": {
+                const projects = await prisma.project.findMany({
+                    where: { userId: data.id },
+                    select: { uploadedImages: true, generatedImage: true, generatedVideo: true, generatedAudio: true },
+                });
+                await deleteCloudinaryAssets(projects.flatMap((project) => [
+                    ...project.uploadedImages,
+                    project.generatedImage,
+                    project.generatedVideo,
+                    project.generatedAudio,
+                ]));
                 await prisma.user.delete({ where: { id: data.id } })
                 break;
             }
@@ -188,20 +201,37 @@ const clerkWebhooks = async (req: Request, res: Response) => {
                 if ((data.charge_type === "recurring" || data.charge_type === "checkout") && data.status === "paid") {
                     const credits = { pro: 80, premium: 240, }
                     const clerkUserId = data?.payer?.user_id;
-                    const planId: keyof typeof credits = data?.subscription_items?.[0]?.plan?.slug;
+                    const planId = data?.subscription_items?.[0]?.plan?.slug as keyof typeof credits;
 
                     if (planId !== "pro" && planId !== 'premium') {
                         return res.status(400).json({ message: "Invalid plan" });
                     }
 
-                    console.log(planId)
+                    if (typeof clerkUserId !== "string" || !clerkUserId || typeof data?.id !== "string" || !data.id) {
+                        return res.status(400).json({ message: "Payment event is missing its user or event id" });
+                    }
 
-                    await prisma.user.update({
-                        where: { id: clerkUserId },
-                        data: {
-                            credits: { increment: credits[planId] },
-                        }
-                    })
+                    const externalId = `clerk-payment:${data.id}`;
+                    const previousTransaction = await prisma.creditTransaction.findUnique({
+                        where: { externalId },
+                        select: { id: true },
+                    });
+                    await applyCreditChange({
+                        userId: clerkUserId,
+                        amount: credits[planId],
+                        type: "subscription_bonus",
+                        description: `${planId} subscription credit bonus`,
+                        externalId,
+                    });
+                    if (!previousTransaction) {
+                        await createInAppNotification({
+                            userId: clerkUserId,
+                            preference: "subscriptionReminders",
+                            title: "Subscription payment received",
+                            message: `${credits[planId]} credits were added to your balance`,
+                            href: "/settings",
+                        });
+                    }
                 }
                 break;
             }

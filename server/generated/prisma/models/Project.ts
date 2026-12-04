@@ -28,10 +28,18 @@ export type AggregateProject = {
 
 export type ProjectAvgAggregateOutputType = {
   targetLength: number | null
+  uploadedImageBytes: number | null
+  generatedImageBytes: number | null
+  generatedVideoBytes: number | null
+  generatedAudioBytes: number | null
 }
 
 export type ProjectSumAggregateOutputType = {
   targetLength: number | null
+  uploadedImageBytes: number[]
+  generatedImageBytes: number | null
+  generatedVideoBytes: number | null
+  generatedAudioBytes: number | null
 }
 
 export type ProjectMinAggregateOutputType = {
@@ -44,12 +52,17 @@ export type ProjectMinAggregateOutputType = {
   aspectRatio: string | null
   targetLength: number | null
   generatedImage: string | null
+  generatedImageBytes: number | null
   generatedVideo: string | null
+  generatedVideoBytes: number | null
   generatedAudio: string | null
+  generatedAudioBytes: number | null
   voiceScript: string | null
   captions: string | null
   isGenerating: boolean | null
   isPublished: boolean | null
+  isSaved: boolean | null
+  temporaryExpiresAt: Date | null
   error: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,12 +78,17 @@ export type ProjectMaxAggregateOutputType = {
   aspectRatio: string | null
   targetLength: number | null
   generatedImage: string | null
+  generatedImageBytes: number | null
   generatedVideo: string | null
+  generatedVideoBytes: number | null
   generatedAudio: string | null
+  generatedAudioBytes: number | null
   voiceScript: string | null
   captions: string | null
   isGenerating: boolean | null
   isPublished: boolean | null
+  isSaved: boolean | null
+  temporaryExpiresAt: Date | null
   error: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -86,13 +104,19 @@ export type ProjectCountAggregateOutputType = {
   aspectRatio: number
   targetLength: number
   uploadedImages: number
+  uploadedImageBytes: number
   generatedImage: number
+  generatedImageBytes: number
   generatedVideo: number
+  generatedVideoBytes: number
   generatedAudio: number
+  generatedAudioBytes: number
   voiceScript: number
   captions: number
   isGenerating: number
   isPublished: number
+  isSaved: number
+  temporaryExpiresAt: number
   error: number
   createdAt: number
   updatedAt: number
@@ -102,10 +126,18 @@ export type ProjectCountAggregateOutputType = {
 
 export type ProjectAvgAggregateInputType = {
   targetLength?: true
+  uploadedImageBytes?: true
+  generatedImageBytes?: true
+  generatedVideoBytes?: true
+  generatedAudioBytes?: true
 }
 
 export type ProjectSumAggregateInputType = {
   targetLength?: true
+  uploadedImageBytes?: true
+  generatedImageBytes?: true
+  generatedVideoBytes?: true
+  generatedAudioBytes?: true
 }
 
 export type ProjectMinAggregateInputType = {
@@ -118,12 +150,17 @@ export type ProjectMinAggregateInputType = {
   aspectRatio?: true
   targetLength?: true
   generatedImage?: true
+  generatedImageBytes?: true
   generatedVideo?: true
+  generatedVideoBytes?: true
   generatedAudio?: true
+  generatedAudioBytes?: true
   voiceScript?: true
   captions?: true
   isGenerating?: true
   isPublished?: true
+  isSaved?: true
+  temporaryExpiresAt?: true
   error?: true
   createdAt?: true
   updatedAt?: true
@@ -139,12 +176,17 @@ export type ProjectMaxAggregateInputType = {
   aspectRatio?: true
   targetLength?: true
   generatedImage?: true
+  generatedImageBytes?: true
   generatedVideo?: true
+  generatedVideoBytes?: true
   generatedAudio?: true
+  generatedAudioBytes?: true
   voiceScript?: true
   captions?: true
   isGenerating?: true
   isPublished?: true
+  isSaved?: true
+  temporaryExpiresAt?: true
   error?: true
   createdAt?: true
   updatedAt?: true
@@ -160,13 +202,19 @@ export type ProjectCountAggregateInputType = {
   aspectRatio?: true
   targetLength?: true
   uploadedImages?: true
+  uploadedImageBytes?: true
   generatedImage?: true
+  generatedImageBytes?: true
   generatedVideo?: true
+  generatedVideoBytes?: true
   generatedAudio?: true
+  generatedAudioBytes?: true
   voiceScript?: true
   captions?: true
   isGenerating?: true
   isPublished?: true
+  isSaved?: true
+  temporaryExpiresAt?: true
   error?: true
   createdAt?: true
   updatedAt?: true
@@ -269,13 +317,19 @@ export type ProjectGroupByOutputType = {
   aspectRatio: string
   targetLength: number
   uploadedImages: string[]
+  uploadedImageBytes: number[]
   generatedImage: string
+  generatedImageBytes: number
   generatedVideo: string
+  generatedVideoBytes: number
   generatedAudio: string
+  generatedAudioBytes: number
   voiceScript: string
   captions: string
   isGenerating: boolean
   isPublished: boolean
+  isSaved: boolean
+  temporaryExpiresAt: Date | null
   error: string
   createdAt: Date
   updatedAt: Date
@@ -314,13 +368,19 @@ export type ProjectWhereInput = {
   aspectRatio?: Prisma.StringFilter<"Project"> | string
   targetLength?: Prisma.IntFilter<"Project"> | number
   uploadedImages?: Prisma.StringNullableListFilter<"Project">
+  uploadedImageBytes?: Prisma.IntNullableListFilter<"Project">
   generatedImage?: Prisma.StringFilter<"Project"> | string
+  generatedImageBytes?: Prisma.IntFilter<"Project"> | number
   generatedVideo?: Prisma.StringFilter<"Project"> | string
+  generatedVideoBytes?: Prisma.IntFilter<"Project"> | number
   generatedAudio?: Prisma.StringFilter<"Project"> | string
+  generatedAudioBytes?: Prisma.IntFilter<"Project"> | number
   voiceScript?: Prisma.StringFilter<"Project"> | string
   captions?: Prisma.StringFilter<"Project"> | string
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
+  isSaved?: Prisma.BoolFilter<"Project"> | boolean
+  temporaryExpiresAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -331,6 +391,7 @@ export type ProjectWhereInput = {
   reposts?: Prisma.ProjectRepostListRelationFilter
   views?: Prisma.ProjectViewListRelationFilter
   collectionLinks?: Prisma.CollectionProjectListRelationFilter
+  creditTransactions?: Prisma.CreditTransactionListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -343,13 +404,19 @@ export type ProjectOrderByWithRelationInput = {
   aspectRatio?: Prisma.SortOrder
   targetLength?: Prisma.SortOrder
   uploadedImages?: Prisma.SortOrder
+  uploadedImageBytes?: Prisma.SortOrder
   generatedImage?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isSaved?: Prisma.SortOrder
+  temporaryExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -360,6 +427,7 @@ export type ProjectOrderByWithRelationInput = {
   reposts?: Prisma.ProjectRepostOrderByRelationAggregateInput
   views?: Prisma.ProjectViewOrderByRelationAggregateInput
   collectionLinks?: Prisma.CollectionProjectOrderByRelationAggregateInput
+  creditTransactions?: Prisma.CreditTransactionOrderByRelationAggregateInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -375,13 +443,19 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   aspectRatio?: Prisma.StringFilter<"Project"> | string
   targetLength?: Prisma.IntFilter<"Project"> | number
   uploadedImages?: Prisma.StringNullableListFilter<"Project">
+  uploadedImageBytes?: Prisma.IntNullableListFilter<"Project">
   generatedImage?: Prisma.StringFilter<"Project"> | string
+  generatedImageBytes?: Prisma.IntFilter<"Project"> | number
   generatedVideo?: Prisma.StringFilter<"Project"> | string
+  generatedVideoBytes?: Prisma.IntFilter<"Project"> | number
   generatedAudio?: Prisma.StringFilter<"Project"> | string
+  generatedAudioBytes?: Prisma.IntFilter<"Project"> | number
   voiceScript?: Prisma.StringFilter<"Project"> | string
   captions?: Prisma.StringFilter<"Project"> | string
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
+  isSaved?: Prisma.BoolFilter<"Project"> | boolean
+  temporaryExpiresAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -392,6 +466,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   reposts?: Prisma.ProjectRepostListRelationFilter
   views?: Prisma.ProjectViewListRelationFilter
   collectionLinks?: Prisma.CollectionProjectListRelationFilter
+  creditTransactions?: Prisma.CreditTransactionListRelationFilter
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -404,13 +479,19 @@ export type ProjectOrderByWithAggregationInput = {
   aspectRatio?: Prisma.SortOrder
   targetLength?: Prisma.SortOrder
   uploadedImages?: Prisma.SortOrder
+  uploadedImageBytes?: Prisma.SortOrder
   generatedImage?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isSaved?: Prisma.SortOrder
+  temporaryExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -434,13 +515,19 @@ export type ProjectScalarWhereWithAggregatesInput = {
   aspectRatio?: Prisma.StringWithAggregatesFilter<"Project"> | string
   targetLength?: Prisma.IntWithAggregatesFilter<"Project"> | number
   uploadedImages?: Prisma.StringNullableListFilter<"Project">
+  uploadedImageBytes?: Prisma.IntNullableListFilter<"Project">
   generatedImage?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  generatedImageBytes?: Prisma.IntWithAggregatesFilter<"Project"> | number
   generatedVideo?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  generatedVideoBytes?: Prisma.IntWithAggregatesFilter<"Project"> | number
   generatedAudio?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  generatedAudioBytes?: Prisma.IntWithAggregatesFilter<"Project"> | number
   voiceScript?: Prisma.StringWithAggregatesFilter<"Project"> | string
   captions?: Prisma.StringWithAggregatesFilter<"Project"> | string
   isGenerating?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   isPublished?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
+  isSaved?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
+  temporaryExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   error?: Prisma.StringWithAggregatesFilter<"Project"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
@@ -455,13 +542,19 @@ export type ProjectCreateInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -472,6 +565,7 @@ export type ProjectCreateInput = {
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -484,13 +578,19 @@ export type ProjectUncheckedCreateInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -500,6 +600,7 @@ export type ProjectUncheckedCreateInput = {
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
@@ -511,13 +612,19 @@ export type ProjectUpdateInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -528,6 +635,7 @@ export type ProjectUpdateInput = {
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -540,13 +648,19 @@ export type ProjectUncheckedUpdateInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -556,6 +670,7 @@ export type ProjectUncheckedUpdateInput = {
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
@@ -568,13 +683,19 @@ export type ProjectCreateManyInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -589,13 +710,19 @@ export type ProjectUpdateManyMutationInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -611,13 +738,19 @@ export type ProjectUncheckedUpdateManyInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -633,11 +766,24 @@ export type ProjectOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type ProjectNullableScalarRelationFilter = {
+  is?: Prisma.ProjectWhereInput | null
+  isNot?: Prisma.ProjectWhereInput | null
+}
+
 export type StringNullableListFilter<$PrismaModel = never> = {
   equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
   has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
   hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
   hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
+export type IntNullableListFilter<$PrismaModel = never> = {
+  equals?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel> | null
+  has?: number | Prisma.IntFieldRefInput<$PrismaModel> | null
+  hasEvery?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
+  hasSome?: number[] | Prisma.ListIntFieldRefInput<$PrismaModel>
   isEmpty?: boolean
 }
 
@@ -651,13 +797,19 @@ export type ProjectCountOrderByAggregateInput = {
   aspectRatio?: Prisma.SortOrder
   targetLength?: Prisma.SortOrder
   uploadedImages?: Prisma.SortOrder
+  uploadedImageBytes?: Prisma.SortOrder
   generatedImage?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isSaved?: Prisma.SortOrder
+  temporaryExpiresAt?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -665,6 +817,10 @@ export type ProjectCountOrderByAggregateInput = {
 
 export type ProjectAvgOrderByAggregateInput = {
   targetLength?: Prisma.SortOrder
+  uploadedImageBytes?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
 }
 
 export type ProjectMaxOrderByAggregateInput = {
@@ -677,12 +833,17 @@ export type ProjectMaxOrderByAggregateInput = {
   aspectRatio?: Prisma.SortOrder
   targetLength?: Prisma.SortOrder
   generatedImage?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isSaved?: Prisma.SortOrder
+  temporaryExpiresAt?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -698,12 +859,17 @@ export type ProjectMinOrderByAggregateInput = {
   aspectRatio?: Prisma.SortOrder
   targetLength?: Prisma.SortOrder
   generatedImage?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
+  isSaved?: Prisma.SortOrder
+  temporaryExpiresAt?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -711,6 +877,10 @@ export type ProjectMinOrderByAggregateInput = {
 
 export type ProjectSumOrderByAggregateInput = {
   targetLength?: Prisma.SortOrder
+  uploadedImageBytes?: Prisma.SortOrder
+  generatedImageBytes?: Prisma.SortOrder
+  generatedVideoBytes?: Prisma.SortOrder
+  generatedAudioBytes?: Prisma.SortOrder
 }
 
 export type ProjectScalarRelationFilter = {
@@ -760,13 +930,38 @@ export type ProjectUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.ProjectScalarWhereInput | Prisma.ProjectScalarWhereInput[]
 }
 
+export type ProjectCreateNestedOneWithoutCreditTransactionsInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCreditTransactionsInput, Prisma.ProjectUncheckedCreateWithoutCreditTransactionsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCreditTransactionsInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneWithoutCreditTransactionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutCreditTransactionsInput, Prisma.ProjectUncheckedCreateWithoutCreditTransactionsInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutCreditTransactionsInput
+  upsert?: Prisma.ProjectUpsertWithoutCreditTransactionsInput
+  disconnect?: Prisma.ProjectWhereInput | boolean
+  delete?: Prisma.ProjectWhereInput | boolean
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutCreditTransactionsInput, Prisma.ProjectUpdateWithoutCreditTransactionsInput>, Prisma.ProjectUncheckedUpdateWithoutCreditTransactionsInput>
+}
+
 export type ProjectCreateuploadedImagesInput = {
   set: string[]
+}
+
+export type ProjectCreateuploadedImageBytesInput = {
+  set: number[]
 }
 
 export type ProjectUpdateuploadedImagesInput = {
   set?: string[]
   push?: string | string[]
+}
+
+export type ProjectUpdateuploadedImageBytesInput = {
+  set?: number[]
+  push?: number | number[]
 }
 
 export type ProjectCreateNestedOneWithoutLikesInput = {
@@ -862,13 +1057,19 @@ export type ProjectCreateWithoutUserInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -878,6 +1079,7 @@ export type ProjectCreateWithoutUserInput = {
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUserInput = {
@@ -889,13 +1091,19 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -905,6 +1113,7 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUserInput = {
@@ -946,16 +1155,174 @@ export type ProjectScalarWhereInput = {
   aspectRatio?: Prisma.StringFilter<"Project"> | string
   targetLength?: Prisma.IntFilter<"Project"> | number
   uploadedImages?: Prisma.StringNullableListFilter<"Project">
+  uploadedImageBytes?: Prisma.IntNullableListFilter<"Project">
   generatedImage?: Prisma.StringFilter<"Project"> | string
+  generatedImageBytes?: Prisma.IntFilter<"Project"> | number
   generatedVideo?: Prisma.StringFilter<"Project"> | string
+  generatedVideoBytes?: Prisma.IntFilter<"Project"> | number
   generatedAudio?: Prisma.StringFilter<"Project"> | string
+  generatedAudioBytes?: Prisma.IntFilter<"Project"> | number
   voiceScript?: Prisma.StringFilter<"Project"> | string
   captions?: Prisma.StringFilter<"Project"> | string
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
+  isSaved?: Prisma.BoolFilter<"Project"> | boolean
+  temporaryExpiresAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
+}
+
+export type ProjectCreateWithoutCreditTransactionsInput = {
+  id?: string
+  name: string
+  productName: string
+  productDescription?: string
+  userPrompt?: string
+  aspectRatio?: string
+  targetLength?: number
+  uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
+  generatedImage?: string
+  generatedImageBytes?: number
+  generatedVideo?: string
+  generatedVideoBytes?: number
+  generatedAudio?: string
+  generatedAudioBytes?: number
+  voiceScript?: string
+  captions?: string
+  isGenerating?: boolean
+  isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
+  error?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutProjectsInput
+  likes?: Prisma.ProjectLikeCreateNestedManyWithoutProjectInput
+  bookmarks?: Prisma.ProjectBookmarkCreateNestedManyWithoutProjectInput
+  comments?: Prisma.ProjectCommentCreateNestedManyWithoutProjectInput
+  reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
+  views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
+  collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectUncheckedCreateWithoutCreditTransactionsInput = {
+  id?: string
+  name: string
+  userId: string
+  productName: string
+  productDescription?: string
+  userPrompt?: string
+  aspectRatio?: string
+  targetLength?: number
+  uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
+  generatedImage?: string
+  generatedImageBytes?: number
+  generatedVideo?: string
+  generatedVideoBytes?: number
+  generatedAudio?: string
+  generatedAudioBytes?: number
+  voiceScript?: string
+  captions?: string
+  isGenerating?: boolean
+  isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
+  error?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  likes?: Prisma.ProjectLikeUncheckedCreateNestedManyWithoutProjectInput
+  bookmarks?: Prisma.ProjectBookmarkUncheckedCreateNestedManyWithoutProjectInput
+  comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutProjectInput
+  reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
+  views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
+  collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type ProjectCreateOrConnectWithoutCreditTransactionsInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutCreditTransactionsInput, Prisma.ProjectUncheckedCreateWithoutCreditTransactionsInput>
+}
+
+export type ProjectUpsertWithoutCreditTransactionsInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutCreditTransactionsInput, Prisma.ProjectUncheckedUpdateWithoutCreditTransactionsInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutCreditTransactionsInput, Prisma.ProjectUncheckedCreateWithoutCreditTransactionsInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutCreditTransactionsInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutCreditTransactionsInput, Prisma.ProjectUncheckedUpdateWithoutCreditTransactionsInput>
+}
+
+export type ProjectUpdateWithoutCreditTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  productDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  userPrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
+  targetLength?: Prisma.IntFieldUpdateOperationsInput | number
+  uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
+  generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
+  captions?: Prisma.StringFieldUpdateOperationsInput | string
+  isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  error?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
+  likes?: Prisma.ProjectLikeUpdateManyWithoutProjectNestedInput
+  bookmarks?: Prisma.ProjectBookmarkUpdateManyWithoutProjectNestedInput
+  comments?: Prisma.ProjectCommentUpdateManyWithoutProjectNestedInput
+  reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
+  views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
+  collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutCreditTransactionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  productName?: Prisma.StringFieldUpdateOperationsInput | string
+  productDescription?: Prisma.StringFieldUpdateOperationsInput | string
+  userPrompt?: Prisma.StringFieldUpdateOperationsInput | string
+  aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
+  targetLength?: Prisma.IntFieldUpdateOperationsInput | number
+  uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
+  generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
+  captions?: Prisma.StringFieldUpdateOperationsInput | string
+  isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  error?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  likes?: Prisma.ProjectLikeUncheckedUpdateManyWithoutProjectNestedInput
+  bookmarks?: Prisma.ProjectBookmarkUncheckedUpdateManyWithoutProjectNestedInput
+  comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutProjectNestedInput
+  reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
+  views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
+  collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutLikesInput = {
@@ -967,13 +1334,19 @@ export type ProjectCreateWithoutLikesInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -983,6 +1356,7 @@ export type ProjectCreateWithoutLikesInput = {
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutLikesInput = {
@@ -995,13 +1369,19 @@ export type ProjectUncheckedCreateWithoutLikesInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1010,6 +1390,7 @@ export type ProjectUncheckedCreateWithoutLikesInput = {
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutLikesInput = {
@@ -1037,13 +1418,19 @@ export type ProjectUpdateWithoutLikesInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1053,6 +1440,7 @@ export type ProjectUpdateWithoutLikesInput = {
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutLikesInput = {
@@ -1065,13 +1453,19 @@ export type ProjectUncheckedUpdateWithoutLikesInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1080,6 +1474,7 @@ export type ProjectUncheckedUpdateWithoutLikesInput = {
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutBookmarksInput = {
@@ -1091,13 +1486,19 @@ export type ProjectCreateWithoutBookmarksInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1107,6 +1508,7 @@ export type ProjectCreateWithoutBookmarksInput = {
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutBookmarksInput = {
@@ -1119,13 +1521,19 @@ export type ProjectUncheckedCreateWithoutBookmarksInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1134,6 +1542,7 @@ export type ProjectUncheckedCreateWithoutBookmarksInput = {
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutBookmarksInput = {
@@ -1161,13 +1570,19 @@ export type ProjectUpdateWithoutBookmarksInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1177,6 +1592,7 @@ export type ProjectUpdateWithoutBookmarksInput = {
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutBookmarksInput = {
@@ -1189,13 +1605,19 @@ export type ProjectUncheckedUpdateWithoutBookmarksInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1204,6 +1626,7 @@ export type ProjectUncheckedUpdateWithoutBookmarksInput = {
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutCommentsInput = {
@@ -1215,13 +1638,19 @@ export type ProjectCreateWithoutCommentsInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1231,6 +1660,7 @@ export type ProjectCreateWithoutCommentsInput = {
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutCommentsInput = {
@@ -1243,13 +1673,19 @@ export type ProjectUncheckedCreateWithoutCommentsInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1258,6 +1694,7 @@ export type ProjectUncheckedCreateWithoutCommentsInput = {
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutCommentsInput = {
@@ -1285,13 +1722,19 @@ export type ProjectUpdateWithoutCommentsInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1301,6 +1744,7 @@ export type ProjectUpdateWithoutCommentsInput = {
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutCommentsInput = {
@@ -1313,13 +1757,19 @@ export type ProjectUncheckedUpdateWithoutCommentsInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1328,6 +1778,7 @@ export type ProjectUncheckedUpdateWithoutCommentsInput = {
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutRepostsInput = {
@@ -1339,13 +1790,19 @@ export type ProjectCreateWithoutRepostsInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1355,6 +1812,7 @@ export type ProjectCreateWithoutRepostsInput = {
   comments?: Prisma.ProjectCommentCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutRepostsInput = {
@@ -1367,13 +1825,19 @@ export type ProjectUncheckedCreateWithoutRepostsInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1382,6 +1846,7 @@ export type ProjectUncheckedCreateWithoutRepostsInput = {
   comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutRepostsInput = {
@@ -1409,13 +1874,19 @@ export type ProjectUpdateWithoutRepostsInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1425,6 +1896,7 @@ export type ProjectUpdateWithoutRepostsInput = {
   comments?: Prisma.ProjectCommentUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutRepostsInput = {
@@ -1437,13 +1909,19 @@ export type ProjectUncheckedUpdateWithoutRepostsInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1452,6 +1930,7 @@ export type ProjectUncheckedUpdateWithoutRepostsInput = {
   comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutCollectionLinksInput = {
@@ -1463,13 +1942,19 @@ export type ProjectCreateWithoutCollectionLinksInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1479,6 +1964,7 @@ export type ProjectCreateWithoutCollectionLinksInput = {
   comments?: Prisma.ProjectCommentCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutCollectionLinksInput = {
@@ -1491,13 +1977,19 @@ export type ProjectUncheckedCreateWithoutCollectionLinksInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1506,6 +1998,7 @@ export type ProjectUncheckedCreateWithoutCollectionLinksInput = {
   comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutCollectionLinksInput = {
@@ -1533,13 +2026,19 @@ export type ProjectUpdateWithoutCollectionLinksInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1549,6 +2048,7 @@ export type ProjectUpdateWithoutCollectionLinksInput = {
   comments?: Prisma.ProjectCommentUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutCollectionLinksInput = {
@@ -1561,13 +2061,19 @@ export type ProjectUncheckedUpdateWithoutCollectionLinksInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1576,6 +2082,7 @@ export type ProjectUncheckedUpdateWithoutCollectionLinksInput = {
   comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateWithoutViewsInput = {
@@ -1587,13 +2094,19 @@ export type ProjectCreateWithoutViewsInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1603,6 +2116,7 @@ export type ProjectCreateWithoutViewsInput = {
   comments?: Prisma.ProjectCommentCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutViewsInput = {
@@ -1615,13 +2129,19 @@ export type ProjectUncheckedCreateWithoutViewsInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1630,6 +2150,7 @@ export type ProjectUncheckedCreateWithoutViewsInput = {
   comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutViewsInput = {
@@ -1657,13 +2178,19 @@ export type ProjectUpdateWithoutViewsInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1673,6 +2200,7 @@ export type ProjectUpdateWithoutViewsInput = {
   comments?: Prisma.ProjectCommentUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutViewsInput = {
@@ -1685,13 +2213,19 @@ export type ProjectUncheckedUpdateWithoutViewsInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1700,6 +2234,7 @@ export type ProjectUncheckedUpdateWithoutViewsInput = {
   comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyUserInput = {
@@ -1711,13 +2246,19 @@ export type ProjectCreateManyUserInput = {
   aspectRatio?: string
   targetLength?: number
   uploadedImages?: Prisma.ProjectCreateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectCreateuploadedImageBytesInput | number[]
   generatedImage?: string
+  generatedImageBytes?: number
   generatedVideo?: string
+  generatedVideoBytes?: number
   generatedAudio?: string
+  generatedAudioBytes?: number
   voiceScript?: string
   captions?: string
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: Date | string | null
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1732,13 +2273,19 @@ export type ProjectUpdateWithoutUserInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1748,6 +2295,7 @@ export type ProjectUpdateWithoutUserInput = {
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUserInput = {
@@ -1759,13 +2307,19 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1775,6 +2329,7 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+  creditTransactions?: Prisma.CreditTransactionUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutUserInput = {
@@ -1786,13 +2341,19 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
   aspectRatio?: Prisma.StringFieldUpdateOperationsInput | string
   targetLength?: Prisma.IntFieldUpdateOperationsInput | number
   uploadedImages?: Prisma.ProjectUpdateuploadedImagesInput | string[]
+  uploadedImageBytes?: Prisma.ProjectUpdateuploadedImageBytesInput | number[]
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedImageBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedVideoBytes?: Prisma.IntFieldUpdateOperationsInput | number
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+  generatedAudioBytes?: Prisma.IntFieldUpdateOperationsInput | number
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isSaved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  temporaryExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1810,6 +2371,7 @@ export type ProjectCountOutputType = {
   reposts: number
   views: number
   collectionLinks: number
+  creditTransactions: number
 }
 
 export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1819,6 +2381,7 @@ export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   reposts?: boolean | ProjectCountOutputTypeCountRepostsArgs
   views?: boolean | ProjectCountOutputTypeCountViewsArgs
   collectionLinks?: boolean | ProjectCountOutputTypeCountCollectionLinksArgs
+  creditTransactions?: boolean | ProjectCountOutputTypeCountCreditTransactionsArgs
 }
 
 /**
@@ -1873,6 +2436,13 @@ export type ProjectCountOutputTypeCountCollectionLinksArgs<ExtArgs extends runti
   where?: Prisma.CollectionProjectWhereInput
 }
 
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountCreditTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditTransactionWhereInput
+}
+
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1884,13 +2454,19 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   aspectRatio?: boolean
   targetLength?: boolean
   uploadedImages?: boolean
+  uploadedImageBytes?: boolean
   generatedImage?: boolean
+  generatedImageBytes?: boolean
   generatedVideo?: boolean
+  generatedVideoBytes?: boolean
   generatedAudio?: boolean
+  generatedAudioBytes?: boolean
   voiceScript?: boolean
   captions?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1901,6 +2477,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   reposts?: boolean | Prisma.Project$repostsArgs<ExtArgs>
   views?: boolean | Prisma.Project$viewsArgs<ExtArgs>
   collectionLinks?: boolean | Prisma.Project$collectionLinksArgs<ExtArgs>
+  creditTransactions?: boolean | Prisma.Project$creditTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
@@ -1914,13 +2491,19 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   aspectRatio?: boolean
   targetLength?: boolean
   uploadedImages?: boolean
+  uploadedImageBytes?: boolean
   generatedImage?: boolean
+  generatedImageBytes?: boolean
   generatedVideo?: boolean
+  generatedVideoBytes?: boolean
   generatedAudio?: boolean
+  generatedAudioBytes?: boolean
   voiceScript?: boolean
   captions?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1937,13 +2520,19 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   aspectRatio?: boolean
   targetLength?: boolean
   uploadedImages?: boolean
+  uploadedImageBytes?: boolean
   generatedImage?: boolean
+  generatedImageBytes?: boolean
   generatedVideo?: boolean
+  generatedVideoBytes?: boolean
   generatedAudio?: boolean
+  generatedAudioBytes?: boolean
   voiceScript?: boolean
   captions?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1960,19 +2549,25 @@ export type ProjectSelectScalar = {
   aspectRatio?: boolean
   targetLength?: boolean
   uploadedImages?: boolean
+  uploadedImageBytes?: boolean
   generatedImage?: boolean
+  generatedImageBytes?: boolean
   generatedVideo?: boolean
+  generatedVideoBytes?: boolean
   generatedAudio?: boolean
+  generatedAudioBytes?: boolean
   voiceScript?: boolean
   captions?: boolean
   isGenerating?: boolean
   isPublished?: boolean
+  isSaved?: boolean
+  temporaryExpiresAt?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "productName" | "productDescription" | "userPrompt" | "aspectRatio" | "targetLength" | "uploadedImages" | "generatedImage" | "generatedVideo" | "generatedAudio" | "voiceScript" | "captions" | "isGenerating" | "isPublished" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "productName" | "productDescription" | "userPrompt" | "aspectRatio" | "targetLength" | "uploadedImages" | "uploadedImageBytes" | "generatedImage" | "generatedImageBytes" | "generatedVideo" | "generatedVideoBytes" | "generatedAudio" | "generatedAudioBytes" | "voiceScript" | "captions" | "isGenerating" | "isPublished" | "isSaved" | "temporaryExpiresAt" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   likes?: boolean | Prisma.Project$likesArgs<ExtArgs>
@@ -1981,6 +2576,7 @@ export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   reposts?: boolean | Prisma.Project$repostsArgs<ExtArgs>
   views?: boolean | Prisma.Project$viewsArgs<ExtArgs>
   collectionLinks?: boolean | Prisma.Project$collectionLinksArgs<ExtArgs>
+  creditTransactions?: boolean | Prisma.Project$creditTransactionsArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2000,6 +2596,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     reposts: Prisma.$ProjectRepostPayload<ExtArgs>[]
     views: Prisma.$ProjectViewPayload<ExtArgs>[]
     collectionLinks: Prisma.$CollectionProjectPayload<ExtArgs>[]
+    creditTransactions: Prisma.$CreditTransactionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2011,13 +2608,19 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     aspectRatio: string
     targetLength: number
     uploadedImages: string[]
+    uploadedImageBytes: number[]
     generatedImage: string
+    generatedImageBytes: number
     generatedVideo: string
+    generatedVideoBytes: number
     generatedAudio: string
+    generatedAudioBytes: number
     voiceScript: string
     captions: string
     isGenerating: boolean
     isPublished: boolean
+    isSaved: boolean
+    temporaryExpiresAt: Date | null
     error: string
     createdAt: Date
     updatedAt: Date
@@ -2422,6 +3025,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
   reposts<T extends Prisma.Project$repostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$repostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectRepostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   views<T extends Prisma.Project$viewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$viewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   collectionLinks<T extends Prisma.Project$collectionLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$collectionLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectionProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditTransactions<T extends Prisma.Project$creditTransactionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$creditTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2460,13 +3064,19 @@ export interface ProjectFieldRefs {
   readonly aspectRatio: Prisma.FieldRef<"Project", 'String'>
   readonly targetLength: Prisma.FieldRef<"Project", 'Int'>
   readonly uploadedImages: Prisma.FieldRef<"Project", 'String[]'>
+  readonly uploadedImageBytes: Prisma.FieldRef<"Project", 'Int[]'>
   readonly generatedImage: Prisma.FieldRef<"Project", 'String'>
+  readonly generatedImageBytes: Prisma.FieldRef<"Project", 'Int'>
   readonly generatedVideo: Prisma.FieldRef<"Project", 'String'>
+  readonly generatedVideoBytes: Prisma.FieldRef<"Project", 'Int'>
   readonly generatedAudio: Prisma.FieldRef<"Project", 'String'>
+  readonly generatedAudioBytes: Prisma.FieldRef<"Project", 'Int'>
   readonly voiceScript: Prisma.FieldRef<"Project", 'String'>
   readonly captions: Prisma.FieldRef<"Project", 'String'>
   readonly isGenerating: Prisma.FieldRef<"Project", 'Boolean'>
   readonly isPublished: Prisma.FieldRef<"Project", 'Boolean'>
+  readonly isSaved: Prisma.FieldRef<"Project", 'Boolean'>
+  readonly temporaryExpiresAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly error: Prisma.FieldRef<"Project", 'String'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
@@ -3012,6 +3622,30 @@ export type Project$collectionLinksArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.CollectionProjectScalarFieldEnum | Prisma.CollectionProjectScalarFieldEnum[]
+}
+
+/**
+ * Project.creditTransactions
+ */
+export type Project$creditTransactionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditTransaction
+   */
+  select?: Prisma.CreditTransactionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditTransaction
+   */
+  omit?: Prisma.CreditTransactionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditTransactionInclude<ExtArgs> | null
+  where?: Prisma.CreditTransactionWhereInput
+  orderBy?: Prisma.CreditTransactionOrderByWithRelationInput | Prisma.CreditTransactionOrderByWithRelationInput[]
+  cursor?: Prisma.CreditTransactionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditTransactionScalarFieldEnum | Prisma.CreditTransactionScalarFieldEnum[]
 }
 
 /**
