@@ -7,7 +7,10 @@ import path from 'path';
 import os from 'os';
 import ai from "../configs/ai.js";
 import axios from "axios";
+<<<<<<< HEAD
 import { getVideoEntitlement } from "../services/entitlements.js";
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 const loadImage = (path, mimeType) => {
     return {
         inlineData: {
@@ -21,6 +24,7 @@ export const createProject = async (req, res) => {
     let tempProjectId;
     const { userId } = req.auth();
     let isCreditDeducted = false;
+<<<<<<< HEAD
     const { name = 'New Project', aspectRatio, userPrompt, productName, productDescription, targetLength = 5, generatedAudio, voiceScript = '', captions = '', } = req.body;
     const images = req.files;
     if (!Array.isArray(images) || images.length < 2 || !productName) {
@@ -30,6 +34,13 @@ export const createProject = async (req, res) => {
         typeof captions !== 'string' || captions.length > 50000) {
         return res.status(400).json({ message: 'voiceScript and captions must be strings of at most 50000 characters.' });
     }
+=======
+    const { name = 'New Project', aspectRatio, userPrompt, productName, productDescription, targetLength = 5, generatedAudio } = req.body;
+    const images = req.files;
+    if (images.length < 2 || !productName) {
+        return res.status(400).json({ message: "Please provide at least 2 images." });
+    }
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     const user = await prisma.user.findUnique({
         where: { id: userId }
     });
@@ -71,8 +82,11 @@ export const createProject = async (req, res) => {
                 targetLength: parseInt(targetLength),
                 uploadedImages,
                 generatedAudio: audioUrl,
+<<<<<<< HEAD
                 voiceScript,
                 captions,
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 isGenerating: true
             }
         });
@@ -213,7 +227,10 @@ export const createVideo = async (req, res) => {
         }
         const image = await axios.get(project.generatedImage, { responseType: 'arraybuffer' });
         const imageBytes = Buffer.from(image.data);
+<<<<<<< HEAD
         const { maxVideoQuality } = await getVideoEntitlement(userId);
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         let operation = await ai.models.generateVideos({
             model,
             prompt,
@@ -224,7 +241,11 @@ export const createVideo = async (req, res) => {
             config: {
                 aspectRatio: project?.aspectRatio || '9:16',
                 numberOfVideos: 1,
+<<<<<<< HEAD
                 resolution: maxVideoQuality === '1080p' ? '1080p' : '720p',
+=======
+                resolution: '720p',
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
             }
         });
         while (!operation.done) {
@@ -285,6 +306,7 @@ export const createVideo = async (req, res) => {
         res.status(500).json({ message: error.message });
     }
 };
+<<<<<<< HEAD
 const getCloudinaryVideoPublicId = (videoUrl) => {
     try {
         const parsed = new URL(videoUrl);
@@ -372,6 +394,60 @@ export const getProjectDownload = async (req, res) => {
     catch (error) {
         Sentry.captureException(error);
         res.status(500).json({ message: "Internal server error" });
+=======
+// Get all published projects
+export const getAllPublishedProjects = async (req, res) => {
+    try {
+        const projects = await prisma.project.findMany({
+            where: { isPublished: true },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                    }
+                }
+            },
+            orderBy: {
+                createdAt: 'desc'
+            }
+        });
+        res.json({ projects });
+    }
+    catch (error) {
+        Sentry.captureException(error);
+        res.status(500).json({ message: error.message });
+    }
+};
+// Get one published project by id (public)
+export const getPublishedProjectById = async (req, res) => {
+    try {
+        const { projectId } = req.params;
+        const project = await prisma.project.findFirst({
+            where: {
+                id: projectId,
+                isPublished: true,
+            },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                    }
+                }
+            }
+        });
+        if (!project) {
+            return res.status(404).json({ message: 'Published project not found' });
+        }
+        res.json({ project });
+    }
+    catch (error) {
+        Sentry.captureException(error);
+        res.status(500).json({ message: error.message });
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     }
 };
 // delete project

@@ -46,8 +46,11 @@ export type ProjectMinAggregateOutputType = {
   generatedImage: string | null
   generatedVideo: string | null
   generatedAudio: string | null
+<<<<<<< HEAD
   voiceScript: string | null
   captions: string | null
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating: boolean | null
   isPublished: boolean | null
   error: string | null
@@ -67,8 +70,11 @@ export type ProjectMaxAggregateOutputType = {
   generatedImage: string | null
   generatedVideo: string | null
   generatedAudio: string | null
+<<<<<<< HEAD
   voiceScript: string | null
   captions: string | null
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating: boolean | null
   isPublished: boolean | null
   error: string | null
@@ -89,8 +95,11 @@ export type ProjectCountAggregateOutputType = {
   generatedImage: number
   generatedVideo: number
   generatedAudio: number
+<<<<<<< HEAD
   voiceScript: number
   captions: number
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating: number
   isPublished: number
   error: number
@@ -120,8 +129,11 @@ export type ProjectMinAggregateInputType = {
   generatedImage?: true
   generatedVideo?: true
   generatedAudio?: true
+<<<<<<< HEAD
   voiceScript?: true
   captions?: true
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: true
   isPublished?: true
   error?: true
@@ -141,8 +153,11 @@ export type ProjectMaxAggregateInputType = {
   generatedImage?: true
   generatedVideo?: true
   generatedAudio?: true
+<<<<<<< HEAD
   voiceScript?: true
   captions?: true
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: true
   isPublished?: true
   error?: true
@@ -163,8 +178,11 @@ export type ProjectCountAggregateInputType = {
   generatedImage?: true
   generatedVideo?: true
   generatedAudio?: true
+<<<<<<< HEAD
   voiceScript?: true
   captions?: true
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: true
   isPublished?: true
   error?: true
@@ -272,8 +290,11 @@ export type ProjectGroupByOutputType = {
   generatedImage: string
   generatedVideo: string
   generatedAudio: string
+<<<<<<< HEAD
   voiceScript: string
   captions: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating: boolean
   isPublished: boolean
   error: string
@@ -286,7 +307,11 @@ export type ProjectGroupByOutputType = {
   _max: ProjectMaxAggregateOutputType | null
 }
 
+<<<<<<< HEAD
 export type GetProjectGroupByPayload<T extends ProjectGroupByArgs> = Prisma.PrismaPromise<
+=======
+type GetProjectGroupByPayload<T extends ProjectGroupByArgs> = Prisma.PrismaPromise<
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   Array<
     Prisma.PickEnumerable<ProjectGroupByOutputType, T['by']> &
       {
@@ -317,20 +342,26 @@ export type ProjectWhereInput = {
   generatedImage?: Prisma.StringFilter<"Project"> | string
   generatedVideo?: Prisma.StringFilter<"Project"> | string
   generatedAudio?: Prisma.StringFilter<"Project"> | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFilter<"Project"> | string
   captions?: Prisma.StringFilter<"Project"> | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeListRelationFilter
   bookmarks?: Prisma.ProjectBookmarkListRelationFilter
   comments?: Prisma.ProjectCommentListRelationFilter
   reposts?: Prisma.ProjectRepostListRelationFilter
   views?: Prisma.ProjectViewListRelationFilter
   collectionLinks?: Prisma.CollectionProjectListRelationFilter
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -346,20 +377,26 @@ export type ProjectOrderByWithRelationInput = {
   generatedImage?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+<<<<<<< HEAD
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeOrderByRelationAggregateInput
   bookmarks?: Prisma.ProjectBookmarkOrderByRelationAggregateInput
   comments?: Prisma.ProjectCommentOrderByRelationAggregateInput
   reposts?: Prisma.ProjectRepostOrderByRelationAggregateInput
   views?: Prisma.ProjectViewOrderByRelationAggregateInput
   collectionLinks?: Prisma.CollectionProjectOrderByRelationAggregateInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -378,20 +415,26 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   generatedImage?: Prisma.StringFilter<"Project"> | string
   generatedVideo?: Prisma.StringFilter<"Project"> | string
   generatedAudio?: Prisma.StringFilter<"Project"> | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFilter<"Project"> | string
   captions?: Prisma.StringFilter<"Project"> | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
   error?: Prisma.StringFilter<"Project"> | string
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeListRelationFilter
   bookmarks?: Prisma.ProjectBookmarkListRelationFilter
   comments?: Prisma.ProjectCommentListRelationFilter
   reposts?: Prisma.ProjectRepostListRelationFilter
   views?: Prisma.ProjectViewListRelationFilter
   collectionLinks?: Prisma.CollectionProjectListRelationFilter
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }, "id">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -407,8 +450,11 @@ export type ProjectOrderByWithAggregationInput = {
   generatedImage?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+<<<<<<< HEAD
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   error?: Prisma.SortOrder
@@ -437,8 +483,11 @@ export type ProjectScalarWhereWithAggregatesInput = {
   generatedImage?: Prisma.StringWithAggregatesFilter<"Project"> | string
   generatedVideo?: Prisma.StringWithAggregatesFilter<"Project"> | string
   generatedAudio?: Prisma.StringWithAggregatesFilter<"Project"> | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringWithAggregatesFilter<"Project"> | string
   captions?: Prisma.StringWithAggregatesFilter<"Project"> | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   isPublished?: Prisma.BoolWithAggregatesFilter<"Project"> | boolean
   error?: Prisma.StringWithAggregatesFilter<"Project"> | string
@@ -458,20 +507,26 @@ export type ProjectCreateInput = {
   generatedImage?: string
   generatedVideo?: string
   generatedAudio?: string
+<<<<<<< HEAD
   voiceScript?: string
   captions?: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutProjectsInput
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeCreateNestedManyWithoutProjectInput
   bookmarks?: Prisma.ProjectBookmarkCreateNestedManyWithoutProjectInput
   comments?: Prisma.ProjectCommentCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -487,19 +542,25 @@ export type ProjectUncheckedCreateInput = {
   generatedImage?: string
   generatedVideo?: string
   generatedAudio?: string
+<<<<<<< HEAD
   voiceScript?: string
   captions?: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUncheckedCreateNestedManyWithoutProjectInput
   bookmarks?: Prisma.ProjectBookmarkUncheckedCreateNestedManyWithoutProjectInput
   comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectUpdateInput = {
@@ -514,20 +575,26 @@ export type ProjectUpdateInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUpdateManyWithoutProjectNestedInput
   bookmarks?: Prisma.ProjectBookmarkUpdateManyWithoutProjectNestedInput
   comments?: Prisma.ProjectCommentUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -543,19 +610,25 @@ export type ProjectUncheckedUpdateInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUncheckedUpdateManyWithoutProjectNestedInput
   bookmarks?: Prisma.ProjectBookmarkUncheckedUpdateManyWithoutProjectNestedInput
   comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectCreateManyInput = {
@@ -571,8 +644,11 @@ export type ProjectCreateManyInput = {
   generatedImage?: string
   generatedVideo?: string
   generatedAudio?: string
+<<<<<<< HEAD
   voiceScript?: string
   captions?: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: string
@@ -592,8 +668,11 @@ export type ProjectUpdateManyMutationInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
@@ -614,8 +693,11 @@ export type ProjectUncheckedUpdateManyInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
@@ -654,8 +736,11 @@ export type ProjectCountOrderByAggregateInput = {
   generatedImage?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+<<<<<<< HEAD
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   error?: Prisma.SortOrder
@@ -679,8 +764,11 @@ export type ProjectMaxOrderByAggregateInput = {
   generatedImage?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+<<<<<<< HEAD
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   error?: Prisma.SortOrder
@@ -700,8 +788,11 @@ export type ProjectMinOrderByAggregateInput = {
   generatedImage?: Prisma.SortOrder
   generatedVideo?: Prisma.SortOrder
   generatedAudio?: Prisma.SortOrder
+<<<<<<< HEAD
   voiceScript?: Prisma.SortOrder
   captions?: Prisma.SortOrder
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   error?: Prisma.SortOrder
@@ -713,11 +804,14 @@ export type ProjectSumOrderByAggregateInput = {
   targetLength?: Prisma.SortOrder
 }
 
+<<<<<<< HEAD
 export type ProjectScalarRelationFilter = {
   is?: Prisma.ProjectWhereInput
   isNot?: Prisma.ProjectWhereInput
 }
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export type ProjectCreateNestedManyWithoutUserInput = {
   create?: Prisma.XOR<Prisma.ProjectCreateWithoutUserInput, Prisma.ProjectUncheckedCreateWithoutUserInput> | Prisma.ProjectCreateWithoutUserInput[] | Prisma.ProjectUncheckedCreateWithoutUserInput[]
   connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutUserInput | Prisma.ProjectCreateOrConnectWithoutUserInput[]
@@ -769,6 +863,7 @@ export type ProjectUpdateuploadedImagesInput = {
   push?: string | string[]
 }
 
+<<<<<<< HEAD
 export type ProjectCreateNestedOneWithoutLikesInput = {
   create?: Prisma.XOR<Prisma.ProjectCreateWithoutLikesInput, Prisma.ProjectUncheckedCreateWithoutLikesInput>
   connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutLikesInput
@@ -851,6 +946,10 @@ export type ProjectUpdateOneRequiredWithoutViewsNestedInput = {
   upsert?: Prisma.ProjectUpsertWithoutViewsInput
   connect?: Prisma.ProjectWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutViewsInput, Prisma.ProjectUpdateWithoutViewsInput>, Prisma.ProjectUncheckedUpdateWithoutViewsInput>
+=======
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectCreateWithoutUserInput = {
@@ -865,19 +964,25 @@ export type ProjectCreateWithoutUserInput = {
   generatedImage?: string
   generatedVideo?: string
   generatedAudio?: string
+<<<<<<< HEAD
   voiceScript?: string
   captions?: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeCreateNestedManyWithoutProjectInput
   bookmarks?: Prisma.ProjectBookmarkCreateNestedManyWithoutProjectInput
   comments?: Prisma.ProjectCommentCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectCreateNestedManyWithoutProjectInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectUncheckedCreateWithoutUserInput = {
@@ -892,19 +997,25 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   generatedImage?: string
   generatedVideo?: string
   generatedAudio?: string
+<<<<<<< HEAD
   voiceScript?: string
   captions?: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUncheckedCreateNestedManyWithoutProjectInput
   bookmarks?: Prisma.ProjectBookmarkUncheckedCreateNestedManyWithoutProjectInput
   comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutProjectInput
   reposts?: Prisma.ProjectRepostUncheckedCreateNestedManyWithoutProjectInput
   views?: Prisma.ProjectViewUncheckedCreateNestedManyWithoutProjectInput
   collectionLinks?: Prisma.CollectionProjectUncheckedCreateNestedManyWithoutProjectInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectCreateOrConnectWithoutUserInput = {
@@ -949,8 +1060,11 @@ export type ProjectScalarWhereInput = {
   generatedImage?: Prisma.StringFilter<"Project"> | string
   generatedVideo?: Prisma.StringFilter<"Project"> | string
   generatedAudio?: Prisma.StringFilter<"Project"> | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFilter<"Project"> | string
   captions?: Prisma.StringFilter<"Project"> | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFilter<"Project"> | boolean
   isPublished?: Prisma.BoolFilter<"Project"> | boolean
   error?: Prisma.StringFilter<"Project"> | string
@@ -958,6 +1072,7 @@ export type ProjectScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }
 
+<<<<<<< HEAD
 export type ProjectCreateWithoutLikesInput = {
   id?: string
   name: string
@@ -1702,6 +1817,8 @@ export type ProjectUncheckedUpdateWithoutViewsInput = {
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
 }
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export type ProjectCreateManyUserInput = {
   id?: string
   name: string
@@ -1714,8 +1831,11 @@ export type ProjectCreateManyUserInput = {
   generatedImage?: string
   generatedVideo?: string
   generatedAudio?: string
+<<<<<<< HEAD
   voiceScript?: string
   captions?: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: string
@@ -1735,19 +1855,25 @@ export type ProjectUpdateWithoutUserInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUpdateManyWithoutProjectNestedInput
   bookmarks?: Prisma.ProjectBookmarkUpdateManyWithoutProjectNestedInput
   comments?: Prisma.ProjectCommentUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUpdateManyWithoutProjectNestedInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectUncheckedUpdateWithoutUserInput = {
@@ -1762,19 +1888,25 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUncheckedUpdateManyWithoutProjectNestedInput
   bookmarks?: Prisma.ProjectBookmarkUncheckedUpdateManyWithoutProjectNestedInput
   comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutProjectNestedInput
   reposts?: Prisma.ProjectRepostUncheckedUpdateManyWithoutProjectNestedInput
   views?: Prisma.ProjectViewUncheckedUpdateManyWithoutProjectNestedInput
   collectionLinks?: Prisma.CollectionProjectUncheckedUpdateManyWithoutProjectNestedInput
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type ProjectUncheckedUpdateManyWithoutUserInput = {
@@ -1789,8 +1921,11 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
   generatedImage?: Prisma.StringFieldUpdateOperationsInput | string
   generatedVideo?: Prisma.StringFieldUpdateOperationsInput | string
   generatedAudio?: Prisma.StringFieldUpdateOperationsInput | string
+<<<<<<< HEAD
   voiceScript?: Prisma.StringFieldUpdateOperationsInput | string
   captions?: Prisma.StringFieldUpdateOperationsInput | string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   error?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1799,6 +1934,7 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
 }
 
 
+<<<<<<< HEAD
 /**
  * Count Type ProjectCountOutputType
  */
@@ -1873,6 +2009,8 @@ export type ProjectCountOutputTypeCountCollectionLinksArgs<ExtArgs extends runti
   where?: Prisma.CollectionProjectWhereInput
 }
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1887,14 +2025,18 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   generatedImage?: boolean
   generatedVideo?: boolean
   generatedAudio?: boolean
+<<<<<<< HEAD
   voiceScript?: boolean
   captions?: boolean
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+<<<<<<< HEAD
   likes?: boolean | Prisma.Project$likesArgs<ExtArgs>
   bookmarks?: boolean | Prisma.Project$bookmarksArgs<ExtArgs>
   comments?: boolean | Prisma.Project$commentsArgs<ExtArgs>
@@ -1902,6 +2044,8 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   views?: boolean | Prisma.Project$viewsArgs<ExtArgs>
   collectionLinks?: boolean | Prisma.Project$collectionLinksArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1917,8 +2061,11 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   generatedImage?: boolean
   generatedVideo?: boolean
   generatedAudio?: boolean
+<<<<<<< HEAD
   voiceScript?: boolean
   captions?: boolean
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: boolean
@@ -1940,8 +2087,11 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   generatedImage?: boolean
   generatedVideo?: boolean
   generatedAudio?: boolean
+<<<<<<< HEAD
   voiceScript?: boolean
   captions?: boolean
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: boolean
@@ -1963,8 +2113,11 @@ export type ProjectSelectScalar = {
   generatedImage?: boolean
   generatedVideo?: boolean
   generatedAudio?: boolean
+<<<<<<< HEAD
   voiceScript?: boolean
   captions?: boolean
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating?: boolean
   isPublished?: boolean
   error?: boolean
@@ -1972,6 +2125,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
+<<<<<<< HEAD
 export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "productName" | "productDescription" | "userPrompt" | "aspectRatio" | "targetLength" | "uploadedImages" | "generatedImage" | "generatedVideo" | "generatedAudio" | "voiceScript" | "captions" | "isGenerating" | "isPublished" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1982,6 +2136,11 @@ export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   views?: boolean | Prisma.Project$viewsArgs<ExtArgs>
   collectionLinks?: boolean | Prisma.Project$collectionLinksArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
+=======
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "userId" | "productName" | "productDescription" | "userPrompt" | "aspectRatio" | "targetLength" | "uploadedImages" | "generatedImage" | "generatedVideo" | "generatedAudio" | "isGenerating" | "isPublished" | "error" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1994,12 +2153,15 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Project"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+<<<<<<< HEAD
     likes: Prisma.$ProjectLikePayload<ExtArgs>[]
     bookmarks: Prisma.$ProjectBookmarkPayload<ExtArgs>[]
     comments: Prisma.$ProjectCommentPayload<ExtArgs>[]
     reposts: Prisma.$ProjectRepostPayload<ExtArgs>[]
     views: Prisma.$ProjectViewPayload<ExtArgs>[]
     collectionLinks: Prisma.$CollectionProjectPayload<ExtArgs>[]
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2014,8 +2176,11 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     generatedImage: string
     generatedVideo: string
     generatedAudio: string
+<<<<<<< HEAD
     voiceScript: string
     captions: string
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     isGenerating: boolean
     isPublished: boolean
     error: string
@@ -2416,12 +2581,15 @@ readonly fields: ProjectFieldRefs;
 export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+<<<<<<< HEAD
   likes<T extends Prisma.Project$likesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$likesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookmarks<T extends Prisma.Project$bookmarksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.Project$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reposts<T extends Prisma.Project$repostsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$repostsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectRepostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   views<T extends Prisma.Project$viewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$viewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   collectionLinks<T extends Prisma.Project$collectionLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$collectionLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectionProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2463,8 +2631,11 @@ export interface ProjectFieldRefs {
   readonly generatedImage: Prisma.FieldRef<"Project", 'String'>
   readonly generatedVideo: Prisma.FieldRef<"Project", 'String'>
   readonly generatedAudio: Prisma.FieldRef<"Project", 'String'>
+<<<<<<< HEAD
   readonly voiceScript: Prisma.FieldRef<"Project", 'String'>
   readonly captions: Prisma.FieldRef<"Project", 'String'>
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   readonly isGenerating: Prisma.FieldRef<"Project", 'Boolean'>
   readonly isPublished: Prisma.FieldRef<"Project", 'Boolean'>
   readonly error: Prisma.FieldRef<"Project", 'String'>
@@ -2666,11 +2837,14 @@ export type ProjectFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Skip the first `n` Projects.
    */
   skip?: number
+<<<<<<< HEAD
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
    * Filter by unique combinations of Projects.
    */
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   distinct?: Prisma.ProjectScalarFieldEnum | Prisma.ProjectScalarFieldEnum[]
 }
 
@@ -2871,6 +3045,7 @@ export type ProjectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
+<<<<<<< HEAD
  * Project.likes
  */
 export type Project$likesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3015,6 +3190,8 @@ export type Project$collectionLinksArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
  * Project without action
  */
 export type ProjectDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {

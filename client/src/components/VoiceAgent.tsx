@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@clerk/clerk-react';
+<<<<<<< HEAD
 import { toast } from 'react-hot-toast';
 import { LockKeyhole, LucideClockArrowDown, MousePointerSquareDashedIcon, Workflow } from 'lucide-react';
 import api from '../configs/axios';
+=======
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
+import { LockKeyhole, LucideClockArrowDown, MousePointerSquareDashedIcon, Workflow } from 'lucide-react';
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 const PREMADE_VOICES = [
     { name: 'HuggingFace LJSpeech - Female (High Quality)', voiceURI: 'hf_ljspeech', group: 'HuggingFace' },
@@ -45,7 +51,11 @@ const VoiceAgentContent = () => {
         if (!userId) return;
         setIsLoadingAgents(true);
         try {
+<<<<<<< HEAD
             const res = await api.get('/api/voice-agent/list', { params: { userId } });
+=======
+            const res = await axios.get(`http://localhost:5000/api/voice-agent/list?userId=${userId}`);
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
             if (res.data.success) {
                 setAgents(res.data.agents);
             }
@@ -65,7 +75,11 @@ const VoiceAgentContent = () => {
         if (!testText) return;
         setIsPlaying(true);
         try {
+<<<<<<< HEAD
             const response = await api.post('/api/voice-agent/generate-speech', {
+=======
+            const response = await axios.post('http://localhost:5000/api/voice-agent/generate-speech', {
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 text: testText,
                 voiceURI: selectedVoice,
                 pitch,
@@ -110,7 +124,13 @@ const VoiceAgentContent = () => {
                 formData.append('audio', audioFile);
                 if (description) formData.append('description', description);
 
+<<<<<<< HEAD
                 const cloneRes = await api.post('/api/voice-agent/clone-voice', formData);
+=======
+                const cloneRes = await axios.post('http://localhost:5000/api/voice-agent/clone-voice', formData, {
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
                 if (cloneRes.data.success) {
                     finalVoiceURI = cloneRes.data.voiceId;
@@ -125,10 +145,17 @@ const VoiceAgentContent = () => {
             const payload = { name, description, voiceURI: finalVoiceURI, pitch, rate, userId };
             
             if (editingId) {
+<<<<<<< HEAD
                 await api.put(`/api/voice-agent/${editingId}`, payload);
                 toast.success("Voice agent updated!");
             } else {
                 await api.post('/api/voice-agent/create', payload);
+=======
+                await axios.put(`http://localhost:5000/api/voice-agent/${editingId}`, payload);
+                toast.success("Voice agent updated!");
+            } else {
+                await axios.post('http://localhost:5000/api/voice-agent/create', payload);
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 toast.success("Voice agent created!");
             }
             
@@ -146,7 +173,11 @@ const VoiceAgentContent = () => {
     const handleDelete = async (id: string) => {
         if (!confirm("Are you sure you want to delete this agent?")) return;
         try {
+<<<<<<< HEAD
             await api.delete(`/api/voice-agent/${id}`, { params: { userId } });
+=======
+            await axios.delete(`http://localhost:5000/api/voice-agent/${id}?userId=${userId}`);
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
             toast.success("Agent deleted.");
             fetchAgents();
         } catch (error) {

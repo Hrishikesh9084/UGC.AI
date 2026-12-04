@@ -224,7 +224,11 @@ export type VoiceAgentGroupByOutputType = {
   _max: VoiceAgentMaxAggregateOutputType | null
 }
 
+<<<<<<< HEAD
 export type GetVoiceAgentGroupByPayload<T extends VoiceAgentGroupByArgs> = Prisma.PrismaPromise<
+=======
+type GetVoiceAgentGroupByPayload<T extends VoiceAgentGroupByArgs> = Prisma.PrismaPromise<
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   Array<
     Prisma.PickEnumerable<VoiceAgentGroupByOutputType, T['by']> &
       {
@@ -1320,11 +1324,14 @@ export type VoiceAgentFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` VoiceAgents.
    */
   skip?: number
+<<<<<<< HEAD
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
    * Filter by unique combinations of VoiceAgents.
    */
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   distinct?: Prisma.VoiceAgentScalarFieldEnum | Prisma.VoiceAgentScalarFieldEnum[]
 }
 

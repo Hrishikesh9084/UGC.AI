@@ -29,10 +29,17 @@ export const HeroSection = () => {
                         Starting Generating
                         <ArrowRight className="ml-1 size-5 inline-flex " />
                     </button>
+<<<<<<< HEAD
                     {/* <button className="border border-gray-600 text-zinc-300 px-4 py-2.5 rounded-lg hover:bg-gray-900" onClick={() => setIsDemoOpen(true)}>
                         Watch Demo
                         <ArrowDownRightIcon className="ml-1 size-5 inline-flex" />
                     </button> */}
+=======
+                    <button className="border border-gray-600 text-zinc-300 px-4 py-2.5 rounded-lg hover:bg-gray-900" onClick={() => setIsDemoOpen(true)}>
+                        Watch Demo
+                        <ArrowDownRightIcon className="ml-1 size-5 inline-flex" />
+                    </button>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 </div>
             </div>
             <div className="p-10">

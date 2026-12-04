@@ -36,12 +36,21 @@ export const Sql = runtime.Sql;
 export const Decimal = runtime.Decimal;
 export const getExtensionContext = runtime.Extensions.getExtensionContext;
 /**
+<<<<<<< HEAD
  * Prisma Client JS version: 7.8.0
  * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
  */
 export const prismaVersion = {
     client: "7.8.0",
     engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
+=======
+ * Prisma Client JS version: 7.4.2
+ * Query Engine version: 94a226be1cf2967af2541cca5529f0f7ba866919
+ */
+export const prismaVersion = {
+    client: "7.4.2",
+    engine: "94a226be1cf2967af2541cca5529f0f7ba866919"
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 };
 export const NullTypes = {
     DbNull: runtime.NullTypes.DbNull,
@@ -69,6 +78,7 @@ export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     User: 'User',
     VoiceAgent: 'VoiceAgent',
+<<<<<<< HEAD
     Project: 'Project',
     ProjectLike: 'ProjectLike',
     ProjectBookmark: 'ProjectBookmark',
@@ -79,6 +89,9 @@ export const ModelName = {
     Collection: 'Collection',
     CollectionProject: 'CollectionProject',
     ProjectView: 'ProjectView'
+=======
+    Project: 'Project'
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 };
 /**
  * Enums
@@ -95,7 +108,10 @@ export const UserScalarFieldEnum = {
     name: 'name',
     image: 'image',
     credits: 'credits',
+<<<<<<< HEAD
     isVerified: 'isVerified',
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
@@ -123,14 +139,18 @@ export const ProjectScalarFieldEnum = {
     generatedImage: 'generatedImage',
     generatedVideo: 'generatedVideo',
     generatedAudio: 'generatedAudio',
+<<<<<<< HEAD
     voiceScript: 'voiceScript',
     captions: 'captions',
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     isGenerating: 'isGenerating',
     isPublished: 'isPublished',
     error: 'error',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
+<<<<<<< HEAD
 export const ProjectLikeScalarFieldEnum = {
     userId: 'userId',
     projectId: 'projectId',
@@ -186,6 +206,8 @@ export const ProjectViewScalarFieldEnum = {
     projectId: 'projectId',
     createdAt: 'createdAt'
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
@@ -194,8 +216,11 @@ export const QueryMode = {
     default: 'default',
     insensitive: 'insensitive'
 };
+<<<<<<< HEAD
 export const NullsOrder = {
     first: 'first',
     last: 'last'
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export const defineExtension = runtime.Extensions.defineExtension;

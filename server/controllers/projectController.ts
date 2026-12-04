@@ -8,7 +8,10 @@ import path from 'path'
 import os from 'os'
 import ai from "../configs/ai.js";
 import axios from "axios";
+<<<<<<< HEAD
 import { getVideoEntitlement, VideoQuality } from "../services/entitlements.js";
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 const loadImage = (path: string, mimeType: string) => {
     return {
@@ -26,6 +29,7 @@ export const createProject = async (req: Request, res: Response) => {
     const { userId } = req.auth();
     let isCreditDeducted = false;
 
+<<<<<<< HEAD
     const {
         name = 'New Project',
         aspectRatio,
@@ -47,6 +51,15 @@ export const createProject = async (req: Request, res: Response) => {
         typeof captions !== 'string' || captions.length > 50000) {
         return res.status(400).json({ message: 'voiceScript and captions must be strings of at most 50000 characters.' });
     }
+=======
+    const { name = 'New Project', aspectRatio, userPrompt, productName, productDescription, targetLength = 5, generatedAudio } = req.body;
+
+    const images: any = req.files;
+
+    if (images.length < 2 || !productName) {
+        return res.status(400).json({ message: "Please provide at least 2 images." });
+    }
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
     const user = await prisma.user.findUnique({
         where: { id: userId }
@@ -92,8 +105,11 @@ export const createProject = async (req: Request, res: Response) => {
                 targetLength: parseInt(targetLength),
                 uploadedImages,
                 generatedAudio: audioUrl,
+<<<<<<< HEAD
                 voiceScript,
                 captions,
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 isGenerating: true
             }
         })
@@ -122,6 +138,13 @@ export const createProject = async (req: Request, res: Response) => {
                     threshold: HarmBlockThreshold.OFF,
                 },
                 {
+<<<<<<< HEAD
+=======
+                    category: HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+                    threshold: HarmBlockThreshold.OFF,
+                },
+                {
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                     category: HarmCategory.HARM_CATEGORY_HARASSMENT,
                     threshold: HarmBlockThreshold.OFF,
                 },
@@ -261,7 +284,10 @@ export const createVideo = async (req: Request, res: Response) => {
         const image = await axios.get(project.generatedImage, { responseType: 'arraybuffer' });
 
         const imageBytes: any = Buffer.from(image.data)
+<<<<<<< HEAD
         const { maxVideoQuality } = await getVideoEntitlement(userId);
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         let operation: any = await ai.models.generateVideos({
             model,
             prompt,
@@ -272,7 +298,11 @@ export const createVideo = async (req: Request, res: Response) => {
             config: {
                 aspectRatio: project?.aspectRatio || '9:16',
                 numberOfVideos: 1,
+<<<<<<< HEAD
                 resolution: maxVideoQuality === '1080p' ? '1080p' : '720p',
+=======
+                resolution: '720p',
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
             }
         })
 
@@ -344,6 +374,7 @@ export const createVideo = async (req: Request, res: Response) => {
     }
 }
 
+<<<<<<< HEAD
 const getCloudinaryVideoPublicId = (videoUrl: string): string | null => {
     try {
         const parsed = new URL(videoUrl);
@@ -393,10 +424,45 @@ export const getProjectDownload = async (req: Request, res: Response) => {
         if (quality !== "480p" && quality !== "1080p") {
             return res.status(400).json({ message: "Quality must be 480p or 1080p" });
         }
+=======
+// Get all published projects
+export const getAllPublishedProjects = async (req: Request, res: Response) => {
+    try {
+
+        const projects = await prisma.project.findMany({
+            where: { isPublished: true },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                    }
+                }
+            },
+            orderBy: {
+                createdAt: 'desc'
+            }
+        })
+
+        res.json({ projects })
+
+    } catch (error: any) {
+        Sentry.captureException(error);
+        res.status(500).json({ message: error.message });
+    }
+}
+
+// Get one published project by id (public)
+export const getPublishedProjectById = async (req: Request, res: Response) => {
+    try {
+        const { projectId } = req.params as { projectId: string };
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
         const project = await prisma.project.findFirst({
             where: {
                 id: projectId,
+<<<<<<< HEAD
                 OR: [{ isPublished: true }, { userId }],
             },
             select: { id: true, userId: true, generatedVideo: true, aspectRatio: true },
@@ -434,6 +500,31 @@ export const getProjectDownload = async (req: Request, res: Response) => {
         res.status(500).json({ message: "Internal server error" });
     }
 };
+=======
+                isPublished: true,
+            },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                    }
+                }
+            }
+        })
+
+        if (!project) {
+            return res.status(404).json({ message: 'Published project not found' });
+        }
+
+        res.json({ project })
+    } catch (error: any) {
+        Sentry.captureException(error);
+        res.status(500).json({ message: error.message });
+    }
+}
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 // delete project
 

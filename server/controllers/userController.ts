@@ -1,7 +1,10 @@
 import { Request, Response } from "express";
 import * as Sentry from "@sentry/node";
 import { prisma } from "../configs/prisma.js";
+<<<<<<< HEAD
 import { getVideoEntitlement } from "../services/entitlements.js";
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 // Get user credits
 export const getUserCredits  = async (req: Request, res: Response) => {
@@ -28,6 +31,7 @@ export const getUserCredits  = async (req: Request, res: Response) => {
     }
 }
 
+<<<<<<< HEAD
 export const getUserEntitlements = async (req: Request, res: Response) => {
     try {
         const { userId } = req.auth();
@@ -39,6 +43,8 @@ export const getUserEntitlements = async (req: Request, res: Response) => {
     }
 };
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 // const get all user projects
 export const getAllProjects = async (req: Request, res: Response) => {
     try {

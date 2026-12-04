@@ -18,6 +18,7 @@ const getDisplayName = (data: any) => {
     return 'User';
 }
 
+<<<<<<< HEAD
 const normalizeSubscriptionStatus = (status: unknown): string | null => {
     if (typeof status === "string") return status.toLowerCase().replace(/-/g, "_");
     return null;
@@ -136,6 +137,8 @@ const syncSubscriptionState = async (type: string, data: any) => {
         });
     }
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 const clerkWebhooks = async (req: Request, res: Response) => {
     try {
@@ -147,6 +150,7 @@ const clerkWebhooks = async (req: Request, res: Response) => {
         // Switch cases for different Event
         switch (type) {
             case "user.created": {
+<<<<<<< HEAD
                 await prisma.user.upsert({
                     where: { id: data.id },
                     update: {
@@ -160,6 +164,15 @@ const clerkWebhooks = async (req: Request, res: Response) => {
                         name: getDisplayName(data),
                         image: data?.image_url || "",
                     },
+=======
+                await prisma.user.create({
+                    data: {
+                        id: data.id,
+                        email: data?.email_addresses[0]?.email_address,
+                        name: getDisplayName(data),
+                        image: data?.image_url,
+                    }
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 })
                 break;
             }
@@ -171,9 +184,15 @@ const clerkWebhooks = async (req: Request, res: Response) => {
                     },
                     data: {
                         id: data.id,
+<<<<<<< HEAD
                         email: data?.email_addresses?.[0]?.email_address || "",
                         name: getDisplayName(data),
                         image: data?.image_url || "",
+=======
+                        email: data?.email_addresses[0]?.email_address,
+                        name: getDisplayName(data),
+                        image: data?.image_url,
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                     }
                 })
                 break;
@@ -206,9 +225,12 @@ const clerkWebhooks = async (req: Request, res: Response) => {
                 break;
             }
             default:
+<<<<<<< HEAD
                 if (type.startsWith("subscription.") || type.startsWith("subscriptionItem.")) {
                     await syncSubscriptionState(type, data);
                 }
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 break;
         }
 

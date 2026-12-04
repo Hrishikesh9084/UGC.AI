@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { Project } from '../types'
+<<<<<<< HEAD
 import { Bookmark, Download, Eye, FileText, Heart, ImageIcon, Loader2, RefreshCwIcon, Save, Sparkle, Video, VideoIcon, Volume2, VolumeX } from 'lucide-react'
+=======
+import { ImageIcon, Loader2, RefreshCwIcon, Sparkle, Video, VideoIcon, Volume2, VolumeX } from 'lucide-react'
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth, useUser } from '@clerk/clerk-react'
 import api from '../configs/axios'
@@ -17,9 +21,12 @@ const Result = () => {
     const [loading, setLoading] = useState(true)
     const [isGenerating, setIsGenerating] = useState(false)
     const [isVideoMuted, setIsVideoMuted] = useState(true)
+<<<<<<< HEAD
     const [captionsDraft, setCaptionsDraft] = useState('')
     const [isSavingCaptions, setIsSavingCaptions] = useState(false)
     const [analytics, setAnalytics] = useState({ viewCount: 0, likeCount: 0, bookmarkCount: 0 })
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
     const fetchProjectData = async () => {
         try {
@@ -28,6 +35,7 @@ const Result = () => {
                 headers: { Authorization: `Bearer ${token}` }
             })
             setProjectData(data.project)
+<<<<<<< HEAD
             setCaptionsDraft(data.project.captions || data.project.voiceScript || '')
             setIsGenerating(data.project.isGenerating)
             setLoading(false)
@@ -82,6 +90,16 @@ const Result = () => {
         window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     }
 
+=======
+            setIsGenerating(data.project.isGenerating);
+            setLoading(false)
+        } catch (error: any) {
+            toast.error(error?.response?.data?.message || error.message);
+            console.log(error);
+        }
+    }
+
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     const handleGenerateVideo = async () => {
         setIsGenerating(true);
 
@@ -109,6 +127,7 @@ const Result = () => {
         }
     }, [user])
 
+<<<<<<< HEAD
     useEffect(() => {
         if (!user || !project.id || !projectId) return
 
@@ -127,6 +146,8 @@ const Result = () => {
         void loadAnalytics()
     }, [user, project.id, projectId, getToken])
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     // Fetch project every 10 seconds
 
     useEffect(() => {
@@ -221,11 +242,16 @@ const Result = () => {
                                     )}
                                 </button>
                             ) : (
+<<<<<<< HEAD
                                 <div className='p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl text-indigo-300 text-center text-sm font-medium'>
+=======
+                                <div className='p-3 bg-green-500/10 border border-indigo-500/20 rounded-xl text-green-400 text-center text-sm font-medium'>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                                     <h3>Video Generated Successfully!</h3>
                                 </div>
                             )}
                         </div>
+<<<<<<< HEAD
                         <div className='glass-panel rounded-2xl border border-white/10 p-6'>
                             <h3 className='mb-4 text-lg font-semibold'>Video analytics</h3>
                             <div className='grid grid-cols-3 gap-2'>
@@ -291,6 +317,10 @@ const Result = () => {
                         </div>
                     </div>
                 </section>
+=======
+                    </div>
+                </div>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
             </div>
         </div>
     )

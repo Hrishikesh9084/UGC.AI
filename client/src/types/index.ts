@@ -37,10 +37,14 @@ export interface UploadZoneProps {
 export interface User {
     id: string;
     name?: string;
+<<<<<<< HEAD
     email?: string;
     image?: string;
     followerCount?: number;
     isVerified?: boolean;
+=======
+    email: string;
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export interface Project {
@@ -51,8 +55,11 @@ export interface Project {
     productName: string;
     productDescription: string;
     userPrompt: string;
+<<<<<<< HEAD
     voiceScript?: string;
     captions?: string;
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     aspectRatio: string;
     targetLength: number;
     generatedImage?: string;
@@ -63,6 +70,7 @@ export interface Project {
     createdAt: Date | string;
     updatedAt: Date | string;
     uploadedImages: string[]
+<<<<<<< HEAD
     likeCount?: number;
     bookmarkCount?: number;
     viewCount?: number;
@@ -71,4 +79,6 @@ export interface Project {
     commentCount?: number;
     repostCount?: number;
     repostedByMe?: boolean;
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }

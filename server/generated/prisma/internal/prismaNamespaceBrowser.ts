@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   VoiceAgent: 'VoiceAgent',
+<<<<<<< HEAD
   Project: 'Project',
   ProjectLike: 'ProjectLike',
   ProjectBookmark: 'ProjectBookmark',
@@ -63,6 +64,9 @@ export const ModelName = {
   Collection: 'Collection',
   CollectionProject: 'CollectionProject',
   ProjectView: 'ProjectView'
+=======
+  Project: 'Project'
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -87,7 +91,10 @@ export const UserScalarFieldEnum = {
   name: 'name',
   image: 'image',
   credits: 'credits',
+<<<<<<< HEAD
   isVerified: 'isVerified',
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -123,8 +130,11 @@ export const ProjectScalarFieldEnum = {
   generatedImage: 'generatedImage',
   generatedVideo: 'generatedVideo',
   generatedAudio: 'generatedAudio',
+<<<<<<< HEAD
   voiceScript: 'voiceScript',
   captions: 'captions',
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating: 'isGenerating',
   isPublished: 'isPublished',
   error: 'error',
@@ -135,6 +145,7 @@ export const ProjectScalarFieldEnum = {
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
 
 
+<<<<<<< HEAD
 export const ProjectLikeScalarFieldEnum = {
   userId: 'userId',
   projectId: 'projectId',
@@ -226,6 +237,8 @@ export const ProjectViewScalarFieldEnum = {
 export type ProjectViewScalarFieldEnum = (typeof ProjectViewScalarFieldEnum)[keyof typeof ProjectViewScalarFieldEnum]
 
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -241,6 +254,7 @@ export const QueryMode = {
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
+<<<<<<< HEAD
 
 export const NullsOrder = {
   first: 'first',
@@ -249,3 +263,5 @@ export const NullsOrder = {
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f

@@ -12,6 +12,7 @@ export const protect = async (req, res, next) => {
         res.status(401).json({ message: error.code || error.message || "Unauthorized" });
     }
 };
+<<<<<<< HEAD
 export const isAdminUserId = (userId) => (process.env.ADMIN_USER_IDS || "")
     .split(",")
     .map((id) => id.trim())
@@ -25,3 +26,5 @@ export const requireAdmin = (req, res, next) => {
         return res.status(403).json({ message: "Admin access required" });
     next();
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f

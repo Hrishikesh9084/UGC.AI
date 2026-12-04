@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import React, { useEffect, useRef, useState } from 'react'
 import type { Project } from '../types'
 import { useNavigate } from 'react-router-dom'
@@ -11,11 +12,25 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
 
     const { getToken, userId } = useAuth();
     const { openSignIn } = useClerk();
+=======
+import React, { useRef, useState } from 'react'
+import type { Project } from '../types'
+import { useNavigate } from 'react-router-dom'
+import { Download, EllipsisIcon, Loader2, PlaySquareIcon, Share2Icon, Trash2Icon, Volume2, VolumeX } from 'lucide-react'
+import { useAuth } from '@clerk/clerk-react'
+import api from '../configs/axios'
+import toast from 'react-hot-toast'
+
+const ProjectCard = ({ gen, setGenerations, forCommunity = false }: { gen: Project, setGenerations: React.Dispatch<React.SetStateAction<Project[]>>, forCommunity?: boolean }) => {
+
+    const { getToken } = useAuth();
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
     const navigate = useNavigate()
     const [menuOpen, setMenuOpen] = useState(false);
     const [isVideoMuted, setIsVideoMuted] = useState(true);
     const [isShareOpen, setIsShareOpen] = useState(false);
+<<<<<<< HEAD
     const [isLiked, setIsLiked] = useState(Boolean(gen.likedByMe));
     const [likeCount, setLikeCount] = useState(gen.likeCount ?? 0);
     const [isBookmarked, setIsBookmarked] = useState(Boolean(gen.bookmarkedByMe));
@@ -23,12 +38,15 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
     const [collections, setCollections] = useState<{ id: string; name: string }[]>([]);
     const [newCollectionName, setNewCollectionName] = useState('');
     const [isSavingCollection, setIsSavingCollection] = useState(false);
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     const videoRef = useRef<HTMLVideoElement | null>(null);
 
     const productImage = gen.uploadedImages?.[0];
     const modelImage = gen.uploadedImages?.[1];
     const sharePreviewImage = gen.generatedImage || productImage || modelImage;
 
+<<<<<<< HEAD
     useEffect(() => {
         setIsLiked(Boolean(gen.likedByMe));
         setLikeCount(gen.likeCount ?? 0);
@@ -153,6 +171,8 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
         }
     }
 
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     const handleDelete = async (id: string) => {
         const confirm = window.confirm("Are you sure you want to delete this generation?");
         if (!confirm) return;
@@ -234,11 +254,15 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
         <div key={gen.id} className='mb-4 break-inside-avoid'>
             <div className='bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-white/20 transition group'>
                 {/* Preview */}
+<<<<<<< HEAD
                 <div
                     className={`${gen?.aspectRatio === '9:16' ? 'aspect-9/16' : 'aspect-video'} relative w-full overflow-hidden`}
                     onMouseEnter={handleVideoHoverStart}
                     onMouseLeave={handleVideoHoverEnd}
                 >
+=======
+                <div className={`${gen?.aspectRatio === '9:16' ? 'aspect-9/16' : 'aspect-video'} relative w-full overflow-hidden`}>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                     {gen.generatedImage && (
                         <img src={gen.generatedImage} alt={gen.productName} className={`absolute inset-0 w-full h-full object-cover transition duration-500 ${gen.generatedVideo ? 'group-hover:opacity-0' : 'group-hover:scale-105'}`} />
                     )}
@@ -251,6 +275,15 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                             muted={isVideoMuted}
                             playsInline
                             className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-100 transition duration-500"
+<<<<<<< HEAD
+=======
+                            onMouseEnter={(e) => e.currentTarget.play()}
+                            onMouseLeave={(e) => {
+                                if (isVideoMuted) {
+                                    e.currentTarget.pause();
+                                }
+                            }}
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                         />
                     )}
 
@@ -260,6 +293,7 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                                 type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
+<<<<<<< HEAD
                                     const video = videoRef.current;
                                     if (!video) return;
 
@@ -268,6 +302,12 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                                     setIsVideoMuted(nextMuted);
                                     if (!nextMuted) {
                                         void playVideo();
+=======
+                                    const nextMuted = !isVideoMuted;
+                                    setIsVideoMuted(nextMuted);
+                                    if (!nextMuted) {
+                                        void videoRef.current?.play();
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                                     }
                                 }}
                                 className="rounded-full bg-black/55 p-2 text-white hover:bg-black/75 transition"
@@ -305,7 +345,11 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                         )}
 
                         {gen.isPublished && (
+<<<<<<< HEAD
                             <span className="text-xs px-2 py-1 bg-indigo-600/30 rounded-full">Published</span>
+=======
+                            <span className="text-xs px-2 py-1 bg-green-600/30 rounded-full">Published</span>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                         )}
                     </div>
 
@@ -367,6 +411,7 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                             </div>
                         </div>
                     </div>
+<<<<<<< HEAD
                     {forCommunity && (
                         <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
                             {gen.user?.id ? (
@@ -423,6 +468,9 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                         </button>
                     </div>
                 )}
+=======
+                </div>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 {/* product description */}
                 {gen.productDescription && (
                     <div className="mt-3">
@@ -440,13 +488,18 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
 
                 {/* buttons */}
                 {!forCommunity && (
+<<<<<<< HEAD
                     <div className="mt-4 grid grid-cols-3 gap-3 p-2">
+=======
+                    <div className="mt-4 grid grid-cols-2 gap-3 p-2">
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                         <button onClick={() => { navigate(`/result/${gen.id}`); scrollTo(0, 0) }} className="text-xs justify-center border border-white  p-2 px-2 rounded-md hover:bg-transparent transition-colors flex items-center gap-2">
                             View Details
                         </button>
                         <button className="bg-indigo-700 p-2 px-2 rounded-md hover:bg-indigo-800 transition-colors flex items-center gap-2 justify-center text-xs" onClick={() => togglePublish(gen.id)}>
                             {gen.isPublished ? 'unpublish' : 'publish'}
                         </button>
+<<<<<<< HEAD
                         <button
                             onClick={() => void openCollections()}
                             disabled={!gen.generatedImage && !gen.generatedVideo}
@@ -455,11 +508,14 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                         >
                             <FolderPlus className="size-3.5" /> Collection
                         </button>
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                     </div>
                 )}
             </div>
 
             {isShareOpen && (
+<<<<<<< HEAD
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
                     onClick={() => setIsShareOpen(false)}
@@ -612,6 +668,44 @@ const ProjectCard = ({ gen, setGenerations, forCommunity = false, showCommunityA
                                 {isSavingCollection ? <Loader2 className="size-4 animate-spin" /> : 'Create'}
                             </button>
                         </form>
+=======
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setIsShareOpen(false)}>
+                    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900 p-5" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-white text-lg font-semibold">Share</h3>
+                            <button className="text-gray-300 hover:text-white" onClick={() => setIsShareOpen(false)}>x</button>
+                        </div>
+
+                        <div className="bg-white/5 border border-white/10 rounded-lg p-3 mb-4">
+                            <div className="flex items-center gap-3">
+                                {sharePreviewImage ? (
+                                    <img src={sharePreviewImage} alt={gen.productName} className="h-14 w-14 rounded-md object-cover border border-white/10" />
+                                ) : (
+                                    <div className="h-14 w-14 rounded-md bg-white/10 border border-white/10 flex items-center justify-center">
+                                        <PlaySquareIcon className="size-5 text-white/70" />
+                                    </div>
+                                )}
+                                <div className="min-w-0">
+                                    <p className="text-sm text-white font-medium truncate">{shareTitle}</p>
+                                    <p className="text-xs text-gray-400 mt-1 break-all">{shareUrl}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2">
+                            <button className="rounded-lg bg-green-600/20 text-green-300 px-3 py-2 text-sm hover:bg-green-600/30" onClick={() => openSocialShare('whatsapp')}>WhatsApp</button>
+                            <button className="rounded-lg bg-sky-600/20 text-sky-300 px-3 py-2 text-sm hover:bg-sky-600/30" onClick={() => openSocialShare('telegram')}>Telegram</button>
+                            <button className="rounded-lg bg-zinc-700/40 text-zinc-100 px-3 py-2 text-sm hover:bg-zinc-700/60" onClick={() => openSocialShare('x')}>X</button>
+                            <button className="rounded-lg bg-blue-700/20 text-blue-300 px-3 py-2 text-sm hover:bg-blue-700/30" onClick={() => openSocialShare('facebook')}>Facebook</button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 mt-2">
+                            <button className="rounded-lg bg-white/10 text-white px-3 py-2 text-sm hover:bg-white/20" onClick={() => void copyShareLink()}>Copy Link</button>
+                            <button className="rounded-lg bg-indigo-700 text-white px-3 py-2 text-sm hover:bg-indigo-800" onClick={() => void handleShareProject()}>System Share</button>
+                        </div>
+
+                        <p className="text-xs text-gray-400 mt-3">Check out this video on UGC.ai</p>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                     </div>
                 </div>
             )}

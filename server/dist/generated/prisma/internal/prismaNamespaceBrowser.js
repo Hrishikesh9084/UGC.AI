@@ -41,6 +41,7 @@ export const AnyNull = runtime.AnyNull;
 export const ModelName = {
     User: 'User',
     VoiceAgent: 'VoiceAgent',
+<<<<<<< HEAD
     Project: 'Project',
     ProjectLike: 'ProjectLike',
     ProjectBookmark: 'ProjectBookmark',
@@ -51,6 +52,9 @@ export const ModelName = {
     Collection: 'Collection',
     CollectionProject: 'CollectionProject',
     ProjectView: 'ProjectView'
+=======
+    Project: 'Project'
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 };
 /*
  * Enums
@@ -67,7 +71,10 @@ export const UserScalarFieldEnum = {
     name: 'name',
     image: 'image',
     credits: 'credits',
+<<<<<<< HEAD
     isVerified: 'isVerified',
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
@@ -95,14 +102,18 @@ export const ProjectScalarFieldEnum = {
     generatedImage: 'generatedImage',
     generatedVideo: 'generatedVideo',
     generatedAudio: 'generatedAudio',
+<<<<<<< HEAD
     voiceScript: 'voiceScript',
     captions: 'captions',
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     isGenerating: 'isGenerating',
     isPublished: 'isPublished',
     error: 'error',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
 };
+<<<<<<< HEAD
 export const ProjectLikeScalarFieldEnum = {
     userId: 'userId',
     projectId: 'projectId',
@@ -158,6 +169,8 @@ export const ProjectViewScalarFieldEnum = {
     projectId: 'projectId',
     createdAt: 'createdAt'
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
@@ -166,7 +179,10 @@ export const QueryMode = {
     default: 'default',
     insensitive: 'insensitive'
 };
+<<<<<<< HEAD
 export const NullsOrder = {
     first: 'first',
     last: 'last'
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f

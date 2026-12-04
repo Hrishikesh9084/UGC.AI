@@ -1,6 +1,9 @@
 import * as Sentry from "@sentry/node";
 import { prisma } from "../configs/prisma.js";
+<<<<<<< HEAD
 import { getVideoEntitlement } from "../services/entitlements.js";
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 // Get user credits
 export const getUserCredits = async (req, res) => {
     try {
@@ -22,6 +25,7 @@ export const getUserCredits = async (req, res) => {
         console.log(error);
     }
 };
+<<<<<<< HEAD
 export const getUserEntitlements = async (req, res) => {
     try {
         const { userId } = req.auth();
@@ -34,6 +38,8 @@ export const getUserEntitlements = async (req, res) => {
         res.status(500).json({ message: "Internal server error" });
     }
 };
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 // const get all user projects
 export const getAllProjects = async (req, res) => {
     try {

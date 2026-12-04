@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 import { DollarSign, GalleryHorizontalEnd, MenuIcon, ShieldCheck, SparkleIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useClerk, useUser, UserButton, useAuth, } from "@clerk/clerk-react";
 import { isAxiosError } from "axios";
+=======
+import { DollarSign, GalleryHorizontalEnd, MenuIcon, SparkleIcon, XIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useClerk, useUser, UserButton, useAuth, } from "@clerk/clerk-react";
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 import api from "../configs/axios";
 import toast from "react-hot-toast";
 
@@ -13,10 +20,15 @@ export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     const [credits, setCredits] = useState(0);
+<<<<<<< HEAD
     const [adminUserId, setAdminUserId] = useState<string | null>(null);
     const { pathname } = useLocation();
     const { getToken } = useAuth();
     const signedInUserId = user?.id;
+=======
+    const { pathname } = useLocation();
+    const { getToken } = useAuth();
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 
     const links = [
@@ -24,12 +36,16 @@ export const Navbar = () => {
         // { name: "VoiceAgent", href: "/tools" },
         { name: "Generate", href: "/generate" },
         { name: "Community", href: "/community" },
+<<<<<<< HEAD
         { name: "Reels", href: "/reels" },
         { name: "Saved", href: "/collections" },
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         
         { name: "Plans", href: "/plans" },
     ];
 
+<<<<<<< HEAD
     useEffect(() => {
         if (!user) return;
         const fetchCredits = async () => {
@@ -74,12 +90,39 @@ export const Navbar = () => {
             cancelled = true;
         };
     }, [getToken, signedInUserId])
+=======
+    const getUserCredits = async () => {
+        try {
+            const token = await getToken()
+            const { data } = await api.get('/api/user/credits', {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
+            setCredits(data.credits)
+        } catch (error: any) {
+            toast.error(error?.response?.data?.message || error.message);
+            console.log("Credits:", error.credits);
+            console.log(error);
+        }
+    }
+
+    useEffect(() => {
+        if (user) {
+            (async () => await getUserCredits())()
+        }
+    }, [user, pathname])
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 
     return (
         <div className="sticky top-0 left-0 w-full h-16 z-50 bg-black flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-800">
             <Link to='/' onClick={() => scrollTo(0, 0)} className="flex items-center gap-2 z-50">
+<<<<<<< HEAD
                <h1 className="text-4xl font-bold">Genify<span className="text-xl">.</span><span className="text-indigo-600">AI</span></h1>
+=======
+               <h1 className="text-4xl font-bold">Genify<span className="text-xl">.</span><span className="text-indigo-700">AI</span></h1>
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
             </Link>
             <div className="absolute left-1/2 transform -translate-x-1/2 max-md:hidden">
                 <ul className="flex items-center gap-8">
@@ -124,6 +167,7 @@ export const Navbar = () => {
                             <UserButton.MenuItems>
                                 <UserButton.Action onClick={() => navigate('/plans')} label="Plans" labelIcon={<DollarSign size={14} />} />
                             </UserButton.MenuItems>
+<<<<<<< HEAD
                             {signedInUserId === adminUserId && (
                                 <UserButton.MenuItems>
                                     <UserButton.Action onClick={() => navigate('/admin')} label="Admin verification" labelIcon={<ShieldCheck size={14} />} />
@@ -132,6 +176,8 @@ export const Navbar = () => {
                             <UserButton.MenuItems>
                                 <UserButton.Action onClick={() => navigate('/plans')} label="Plans" labelIcon={<DollarSign size={14} />} />
                             </UserButton.MenuItems>
+=======
+>>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                         </UserButton>
 
                     </div>
