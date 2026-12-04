@@ -9,16 +9,9 @@ import {
 } from "lucide-react";
 
 import { useAuth, useUser } from "@clerk/clerk-react";
-<<<<<<< HEAD
 import { useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../configs/axios";
-=======
-import { useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
-import api from "../configs/axios";
-import axios from "axios";
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 interface VoiceAgent {
   id: string;
@@ -32,11 +25,8 @@ const Generator = () => {
   const { user } = useUser();
   const { getToken, userId } = useAuth();
   const navigate = useNavigate();
-<<<<<<< HEAD
   const [searchParams] = useSearchParams();
   const remixId = searchParams.get("remix");
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
   const [name, setName] = useState("");
   const [productName, setProductName] = useState("");
@@ -58,7 +48,6 @@ const Generator = () => {
   const [isGeneratingAudio, setIsGeneratingAudio] = useState(false);
 
   useEffect(() => {
-<<<<<<< HEAD
     if (!remixId) return;
 
     const loadRemixTemplate = async () => {
@@ -81,19 +70,11 @@ const Generator = () => {
   }, [remixId]);
 
   useEffect(() => {
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     const fetchAgents = async () => {
       if (!userId) return;
 
       try {
-<<<<<<< HEAD
         const res = await api.get("/api/voice-agent/list", { params: { userId } });
-=======
-        const res = await axios.get(
-          `http://localhost:5000/api/voice-agent/list?userId=${userId}`
-        );
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
         if (res.data.success) {
           setVoiceAgents(res.data.agents);
@@ -121,13 +102,8 @@ const Generator = () => {
     try {
       setIsGeneratingAudio(true);
 
-<<<<<<< HEAD
       const response = await api.post(
         "/api/voice-agent/generate-speech",
-=======
-      const response = await axios.post(
-        "http://localhost:5000/api/voice-agent/generate-speech",
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         {
           text: voiceScript,
           voiceURI: agent.voiceURI,
@@ -202,10 +178,7 @@ const Generator = () => {
       formData.append("productDescription", productDescription);
       formData.append("userPrompt", userPrompt);
       formData.append("aspectRatio", aspectRatio);
-<<<<<<< HEAD
       formData.append("voiceScript", voiceScript);
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
       formData.append("images", productImage);
       formData.append("images", modelImage);
@@ -421,11 +394,7 @@ const Generator = () => {
                 ))}
               </select>
 
-<<<<<<< HEAD
               {(selectedAgentId || voiceScript) && (
-=======
-              {selectedAgentId && (
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
                 <>
                   <textarea
                     rows={3}
