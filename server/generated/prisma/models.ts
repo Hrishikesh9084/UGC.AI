@@ -11,7 +11,6 @@
 export type * from './models/User.js'
 export type * from './models/VoiceAgent.js'
 export type * from './models/Project.js'
-<<<<<<< HEAD
 export type * from './models/ProjectLike.js'
 export type * from './models/ProjectBookmark.js'
 export type * from './models/ProjectComment.js'
@@ -21,6 +20,4 @@ export type * from './models/UserFollow.js'
 export type * from './models/Collection.js'
 export type * from './models/CollectionProject.js'
 export type * from './models/ProjectView.js'
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export type * from './commonInputTypes.js'

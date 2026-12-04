@@ -56,7 +56,6 @@ export type VoiceAgent = Prisma.VoiceAgentModel
  * 
  */
 export type Project = Prisma.ProjectModel
-<<<<<<< HEAD
 /**
  * Model ProjectLike
  * 
@@ -102,5 +101,3 @@ export type CollectionProject = Prisma.CollectionProjectModel
  * 
  */
 export type ProjectView = Prisma.ProjectViewModel
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f

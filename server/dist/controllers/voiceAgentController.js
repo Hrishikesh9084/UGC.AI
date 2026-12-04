@@ -36,7 +36,6 @@ export const generateSpeech = async (req, res) => {
             res.status(400).json({ success: false, message: 'Missing text or voiceURI' });
             return;
         }
-<<<<<<< HEAD
         const isHuggingFace = voiceURI.startsWith('hf_');
         if (isHuggingFace) {
             // Hugging Face TTS Integration
@@ -118,60 +117,6 @@ export const generateSpeech = async (req, res) => {
         res.status(200).json({ success: true, audioContent: audioBase64 });
     }
     catch (error) {
-=======
-        // ElevenLabs voice IDs are alphanumeric strings usually 20-21 characters long.
-        // Google Cloud TTS voices usually start with 'en-' and are much longer (e.g. 'en-US-Journey-D').
-        // Basic free voices are short language codes (e.g. 'en', 'en-US', 'en-GB').
-        // Let's assume anything that doesn't contain a hyphen and is > 10 chars is an ElevenLabs ID.
-        const isElevenLabs = !voiceURI.includes('-') && voiceURI.length > 10;
-        if (!isElevenLabs) {
-            // Use free google-tts-api for everything that is not an ElevenLabs ID
-            // If they saved an old 'en-US-Journey-D', we'll extract the first part 'en-US' to prevent errors.
-            let langCode = 'en-US';
-            if (voiceURI === 'en' || voiceURI === 'en-US' || voiceURI === 'en-GB') {
-                langCode = voiceURI;
-            }
-            else if (voiceURI.startsWith('en-')) {
-                langCode = voiceURI.substring(0, 5); // Extract 'en-US' or 'en-GB'
-            }
-            const url = googleTTS.getAudioUrl(text, {
-                lang: langCode,
-                slow: rate && parseFloat(rate) < 1.0,
-                host: 'https://translate.google.com',
-            });
-            // Download the audio buffer
-            const response = await axios.get(url, { responseType: 'arraybuffer' });
-            const audioBase64 = Buffer.from(response.data).toString('base64');
-            res.status(200).json({ success: true, audioContent: audioBase64 });
-        }
-        else {
-            // ElevenLabs TTS (Custom Cloned Voices & Premium Default Voices)
-            const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
-            if (!ELEVENLABS_API_KEY) {
-                res.status(400).json({ success: false, message: "ELEVENLABS_API_KEY is not set in backend" });
-                return;
-            }
-            const response = await axios.post(`https://api.elevenlabs.io/v1/text-to-speech/${voiceURI}`, {
-                text: text,
-                model_id: "eleven_multilingual_v2",
-            }, {
-                headers: {
-                    'xi-api-key': ELEVENLABS_API_KEY,
-                    'Content-Type': 'application/json',
-                },
-                responseType: 'arraybuffer'
-            });
-            const audioBase64 = Buffer.from(response.data).toString('base64');
-            res.status(200).json({ success: true, audioContent: audioBase64 });
-        }
-    }
-    catch (error) {
-        if (axios.isAxiosError(error) && error.response?.status === 402) {
-            console.error("ElevenLabs Out of Credits (402)");
-            res.status(402).json({ success: false, message: 'Your ElevenLabs account has run out of credits (402 Payment Required). Please upgrade your tier or use the free basic voices.' });
-            return;
-        }
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         Sentry.captureException(error);
         console.error("Error generating speech:", error);
         res.status(500).json({ success: false, message: 'Internal server error during speech generation' });
@@ -180,22 +125,14 @@ export const generateSpeech = async (req, res) => {
 export const cloneVoice = async (req, res) => {
     try {
         const { name, description } = req.body;
-<<<<<<< HEAD
         const file = req.file;
-=======
-        const file = req.file; // Assuming multer handles the file upload
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         if (!name || !file) {
             res.status(400).json({ success: false, message: 'Missing name or audio file' });
             return;
         }
         const ELEVENLABS_API_KEY = process.env.ELEVENLABS_API_KEY;
         if (!ELEVENLABS_API_KEY) {
-<<<<<<< HEAD
             throw new Error("ELEVENLABS_API_KEY is not set in backend environment variables.");
-=======
-            throw new Error("ELEVENLABS_API_KEY is not set");
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         }
         const formData = new FormData();
         formData.append('name', name);
@@ -211,10 +148,6 @@ export const cloneVoice = async (req, res) => {
                 'xi-api-key': ELEVENLABS_API_KEY
             }
         });
-<<<<<<< HEAD
-=======
-        // Delete the temporary uploaded file
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
         fs.unlinkSync(file.path);
         if (response.data.voice_id) {
             res.status(200).json({ success: true, voiceId: response.data.voice_id });

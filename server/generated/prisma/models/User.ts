@@ -40,10 +40,7 @@ export type UserMinAggregateOutputType = {
   name: string | null
   image: string | null
   credits: number | null
-<<<<<<< HEAD
   isVerified: boolean | null
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -54,10 +51,7 @@ export type UserMaxAggregateOutputType = {
   name: string | null
   image: string | null
   credits: number | null
-<<<<<<< HEAD
   isVerified: boolean | null
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,10 +62,7 @@ export type UserCountAggregateOutputType = {
   name: number
   image: number
   credits: number
-<<<<<<< HEAD
   isVerified: number
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt: number
   updatedAt: number
   _all: number
@@ -92,10 +83,7 @@ export type UserMinAggregateInputType = {
   name?: true
   image?: true
   credits?: true
-<<<<<<< HEAD
   isVerified?: true
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: true
   updatedAt?: true
 }
@@ -106,10 +94,7 @@ export type UserMaxAggregateInputType = {
   name?: true
   image?: true
   credits?: true
-<<<<<<< HEAD
   isVerified?: true
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: true
   updatedAt?: true
 }
@@ -120,10 +105,7 @@ export type UserCountAggregateInputType = {
   name?: true
   image?: true
   credits?: true
-<<<<<<< HEAD
   isVerified?: true
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -221,10 +203,7 @@ export type UserGroupByOutputType = {
   name: string
   image: string
   credits: number
-<<<<<<< HEAD
   isVerified: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -234,11 +213,7 @@ export type UserGroupByOutputType = {
   _max: UserMaxAggregateOutputType | null
 }
 
-<<<<<<< HEAD
 export type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<
-=======
-type GetUserGroupByPayload<T extends UserGroupByArgs> = Prisma.PrismaPromise<
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   Array<
     Prisma.PickEnumerable<UserGroupByOutputType, T['by']> &
       {
@@ -262,15 +237,11 @@ export type UserWhereInput = {
   name?: Prisma.StringFilter<"User"> | string
   image?: Prisma.StringFilter<"User"> | string
   credits?: Prisma.IntFilter<"User"> | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFilter<"User"> | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   projects?: Prisma.ProjectListRelationFilter
   voiceAgents?: Prisma.VoiceAgentListRelationFilter
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeListRelationFilter
   bookmarks?: Prisma.ProjectBookmarkListRelationFilter
   comments?: Prisma.ProjectCommentListRelationFilter
@@ -279,8 +250,6 @@ export type UserWhereInput = {
   followers?: Prisma.UserFollowListRelationFilter
   following?: Prisma.UserFollowListRelationFilter
   collections?: Prisma.CollectionListRelationFilter
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserOrderByWithRelationInput = {
@@ -289,15 +258,11 @@ export type UserOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   credits?: Prisma.SortOrder
-<<<<<<< HEAD
   isVerified?: Prisma.SortOrder
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   projects?: Prisma.ProjectOrderByRelationAggregateInput
   voiceAgents?: Prisma.VoiceAgentOrderByRelationAggregateInput
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeOrderByRelationAggregateInput
   bookmarks?: Prisma.ProjectBookmarkOrderByRelationAggregateInput
   comments?: Prisma.ProjectCommentOrderByRelationAggregateInput
@@ -306,8 +271,6 @@ export type UserOrderByWithRelationInput = {
   followers?: Prisma.UserFollowOrderByRelationAggregateInput
   following?: Prisma.UserFollowOrderByRelationAggregateInput
   collections?: Prisma.CollectionOrderByRelationAggregateInput
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -319,15 +282,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   image?: Prisma.StringFilter<"User"> | string
   credits?: Prisma.IntFilter<"User"> | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFilter<"User"> | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   projects?: Prisma.ProjectListRelationFilter
   voiceAgents?: Prisma.VoiceAgentListRelationFilter
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeListRelationFilter
   bookmarks?: Prisma.ProjectBookmarkListRelationFilter
   comments?: Prisma.ProjectCommentListRelationFilter
@@ -336,8 +295,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   followers?: Prisma.UserFollowListRelationFilter
   following?: Prisma.UserFollowListRelationFilter
   collections?: Prisma.CollectionListRelationFilter
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }, "id">
 
 export type UserOrderByWithAggregationInput = {
@@ -346,10 +303,7 @@ export type UserOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   credits?: Prisma.SortOrder
-<<<<<<< HEAD
   isVerified?: Prisma.SortOrder
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -368,10 +322,7 @@ export type UserScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   image?: Prisma.StringWithAggregatesFilter<"User"> | string
   credits?: Prisma.IntWithAggregatesFilter<"User"> | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -382,15 +333,11 @@ export type UserCreateInput = {
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.ProjectCreateNestedManyWithoutUserInput
   voiceAgents?: Prisma.VoiceAgentCreateNestedManyWithoutUserInput
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeCreateNestedManyWithoutUserInput
   bookmarks?: Prisma.ProjectBookmarkCreateNestedManyWithoutUserInput
   comments?: Prisma.ProjectCommentCreateNestedManyWithoutUserInput
@@ -399,8 +346,6 @@ export type UserCreateInput = {
   followers?: Prisma.UserFollowCreateNestedManyWithoutFollowingInput
   following?: Prisma.UserFollowCreateNestedManyWithoutFollowerInput
   collections?: Prisma.CollectionCreateNestedManyWithoutUserInput
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUncheckedCreateInput = {
@@ -409,15 +354,11 @@ export type UserUncheckedCreateInput = {
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
   voiceAgents?: Prisma.VoiceAgentUncheckedCreateNestedManyWithoutUserInput
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUncheckedCreateNestedManyWithoutUserInput
   bookmarks?: Prisma.ProjectBookmarkUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.ProjectCommentUncheckedCreateNestedManyWithoutUserInput
@@ -426,8 +367,6 @@ export type UserUncheckedCreateInput = {
   followers?: Prisma.UserFollowUncheckedCreateNestedManyWithoutFollowingInput
   following?: Prisma.UserFollowUncheckedCreateNestedManyWithoutFollowerInput
   collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutUserInput
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUpdateInput = {
@@ -436,15 +375,11 @@ export type UserUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
   voiceAgents?: Prisma.VoiceAgentUpdateManyWithoutUserNestedInput
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUpdateManyWithoutUserNestedInput
   bookmarks?: Prisma.ProjectBookmarkUpdateManyWithoutUserNestedInput
   comments?: Prisma.ProjectCommentUpdateManyWithoutUserNestedInput
@@ -453,8 +388,6 @@ export type UserUpdateInput = {
   followers?: Prisma.UserFollowUpdateManyWithoutFollowingNestedInput
   following?: Prisma.UserFollowUpdateManyWithoutFollowerNestedInput
   collections?: Prisma.CollectionUpdateManyWithoutUserNestedInput
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUncheckedUpdateInput = {
@@ -463,15 +396,11 @@ export type UserUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
   voiceAgents?: Prisma.VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
-<<<<<<< HEAD
   likes?: Prisma.ProjectLikeUncheckedUpdateManyWithoutUserNestedInput
   bookmarks?: Prisma.ProjectBookmarkUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.ProjectCommentUncheckedUpdateManyWithoutUserNestedInput
@@ -480,8 +409,6 @@ export type UserUncheckedUpdateInput = {
   followers?: Prisma.UserFollowUncheckedUpdateManyWithoutFollowingNestedInput
   following?: Prisma.UserFollowUncheckedUpdateManyWithoutFollowerNestedInput
   collections?: Prisma.CollectionUncheckedUpdateManyWithoutUserNestedInput
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserCreateManyInput = {
@@ -490,10 +417,7 @@ export type UserCreateManyInput = {
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -504,10 +428,7 @@ export type UserUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -518,10 +439,7 @@ export type UserUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -532,10 +450,7 @@ export type UserCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   credits?: Prisma.SortOrder
-<<<<<<< HEAD
   isVerified?: Prisma.SortOrder
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -550,10 +465,7 @@ export type UserMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   credits?: Prisma.SortOrder
-<<<<<<< HEAD
   isVerified?: Prisma.SortOrder
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -564,10 +476,7 @@ export type UserMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   image?: Prisma.SortOrder
   credits?: Prisma.SortOrder
-<<<<<<< HEAD
   isVerified?: Prisma.SortOrder
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -593,13 +502,10 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-<<<<<<< HEAD
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
@@ -632,7 +538,6 @@ export type UserUpdateOneRequiredWithoutProjectsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProjectsInput, Prisma.UserUpdateWithoutProjectsInput>, Prisma.UserUncheckedUpdateWithoutProjectsInput>
 }
 
-<<<<<<< HEAD
 export type UserCreateNestedOneWithoutLikesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutLikesInput, Prisma.UserUncheckedCreateWithoutLikesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutLikesInput
@@ -745,15 +650,12 @@ export type UserUpdateOneRequiredWithoutCollectionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCollectionsInput, Prisma.UserUpdateWithoutCollectionsInput>, Prisma.UserUncheckedUpdateWithoutCollectionsInput>
 }
 
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export type UserCreateWithoutVoiceAgentsInput = {
   id: string
   email: string
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -766,11 +668,6 @@ export type UserCreateWithoutVoiceAgentsInput = {
   followers?: Prisma.UserFollowCreateNestedManyWithoutFollowingInput
   following?: Prisma.UserFollowCreateNestedManyWithoutFollowerInput
   collections?: Prisma.CollectionCreateNestedManyWithoutUserInput
-=======
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  projects?: Prisma.ProjectCreateNestedManyWithoutUserInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUncheckedCreateWithoutVoiceAgentsInput = {
@@ -779,7 +676,6 @@ export type UserUncheckedCreateWithoutVoiceAgentsInput = {
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -792,11 +688,6 @@ export type UserUncheckedCreateWithoutVoiceAgentsInput = {
   followers?: Prisma.UserFollowUncheckedCreateNestedManyWithoutFollowingInput
   following?: Prisma.UserFollowUncheckedCreateNestedManyWithoutFollowerInput
   collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutUserInput
-=======
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserCreateOrConnectWithoutVoiceAgentsInput = {
@@ -821,7 +712,6 @@ export type UserUpdateWithoutVoiceAgentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -834,11 +724,6 @@ export type UserUpdateWithoutVoiceAgentsInput = {
   followers?: Prisma.UserFollowUpdateManyWithoutFollowingNestedInput
   following?: Prisma.UserFollowUpdateManyWithoutFollowerNestedInput
   collections?: Prisma.CollectionUpdateManyWithoutUserNestedInput
-=======
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  projects?: Prisma.ProjectUpdateManyWithoutUserNestedInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUncheckedUpdateWithoutVoiceAgentsInput = {
@@ -847,7 +732,6 @@ export type UserUncheckedUpdateWithoutVoiceAgentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -860,11 +744,6 @@ export type UserUncheckedUpdateWithoutVoiceAgentsInput = {
   followers?: Prisma.UserFollowUncheckedUpdateManyWithoutFollowingNestedInput
   following?: Prisma.UserFollowUncheckedUpdateManyWithoutFollowerNestedInput
   collections?: Prisma.CollectionUncheckedUpdateManyWithoutUserNestedInput
-=======
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  projects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserCreateWithoutProjectsInput = {
@@ -873,7 +752,6 @@ export type UserCreateWithoutProjectsInput = {
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -886,11 +764,6 @@ export type UserCreateWithoutProjectsInput = {
   followers?: Prisma.UserFollowCreateNestedManyWithoutFollowingInput
   following?: Prisma.UserFollowCreateNestedManyWithoutFollowerInput
   collections?: Prisma.CollectionCreateNestedManyWithoutUserInput
-=======
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  voiceAgents?: Prisma.VoiceAgentCreateNestedManyWithoutUserInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUncheckedCreateWithoutProjectsInput = {
@@ -899,7 +772,6 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   name: string
   image: string
   credits?: number
-<<<<<<< HEAD
   isVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -912,11 +784,6 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   followers?: Prisma.UserFollowUncheckedCreateNestedManyWithoutFollowingInput
   following?: Prisma.UserFollowUncheckedCreateNestedManyWithoutFollowerInput
   collections?: Prisma.CollectionUncheckedCreateNestedManyWithoutUserInput
-=======
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  voiceAgents?: Prisma.VoiceAgentUncheckedCreateNestedManyWithoutUserInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserCreateOrConnectWithoutProjectsInput = {
@@ -941,7 +808,6 @@ export type UserUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -954,11 +820,6 @@ export type UserUpdateWithoutProjectsInput = {
   followers?: Prisma.UserFollowUpdateManyWithoutFollowingNestedInput
   following?: Prisma.UserFollowUpdateManyWithoutFollowerNestedInput
   collections?: Prisma.CollectionUpdateManyWithoutUserNestedInput
-=======
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  voiceAgents?: Prisma.VoiceAgentUpdateManyWithoutUserNestedInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserUncheckedUpdateWithoutProjectsInput = {
@@ -967,7 +828,6 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.StringFieldUpdateOperationsInput | string
   credits?: Prisma.IntFieldUpdateOperationsInput | number
-<<<<<<< HEAD
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1748,11 +1608,6 @@ export type UserUncheckedUpdateWithoutCollectionsInput = {
   subscriptions?: Prisma.ClerkSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   followers?: Prisma.UserFollowUncheckedUpdateManyWithoutFollowingNestedInput
   following?: Prisma.UserFollowUncheckedUpdateManyWithoutFollowerNestedInput
-=======
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  voiceAgents?: Prisma.VoiceAgentUncheckedUpdateManyWithoutUserNestedInput
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 
@@ -1763,7 +1618,6 @@ export type UserUncheckedUpdateWithoutCollectionsInput = {
 export type UserCountOutputType = {
   projects: number
   voiceAgents: number
-<<<<<<< HEAD
   likes: number
   bookmarks: number
   comments: number
@@ -1772,14 +1626,11 @@ export type UserCountOutputType = {
   followers: number
   following: number
   collections: number
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | UserCountOutputTypeCountProjectsArgs
   voiceAgents?: boolean | UserCountOutputTypeCountVoiceAgentsArgs
-<<<<<<< HEAD
   likes?: boolean | UserCountOutputTypeCountLikesArgs
   bookmarks?: boolean | UserCountOutputTypeCountBookmarksArgs
   comments?: boolean | UserCountOutputTypeCountCommentsArgs
@@ -1788,8 +1639,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   followers?: boolean | UserCountOutputTypeCountFollowersArgs
   following?: boolean | UserCountOutputTypeCountFollowingArgs
   collections?: boolean | UserCountOutputTypeCountCollectionsArgs
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 /**
@@ -1816,7 +1665,6 @@ export type UserCountOutputTypeCountVoiceAgentsArgs<ExtArgs extends runtime.Type
   where?: Prisma.VoiceAgentWhereInput
 }
 
-<<<<<<< HEAD
 /**
  * UserCountOutputType without action
  */
@@ -1873,8 +1721,6 @@ export type UserCountOutputTypeCountCollectionsArgs<ExtArgs extends runtime.Type
   where?: Prisma.CollectionWhereInput
 }
 
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1882,15 +1728,11 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   name?: boolean
   image?: boolean
   credits?: boolean
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: boolean
   updatedAt?: boolean
   projects?: boolean | Prisma.User$projectsArgs<ExtArgs>
   voiceAgents?: boolean | Prisma.User$voiceAgentsArgs<ExtArgs>
-<<<<<<< HEAD
   likes?: boolean | Prisma.User$likesArgs<ExtArgs>
   bookmarks?: boolean | Prisma.User$bookmarksArgs<ExtArgs>
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
@@ -1899,8 +1741,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   followers?: boolean | Prisma.User$followersArgs<ExtArgs>
   following?: boolean | Prisma.User$followingArgs<ExtArgs>
   collections?: boolean | Prisma.User$collectionsArgs<ExtArgs>
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1910,10 +1750,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   image?: boolean
   credits?: boolean
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1924,10 +1761,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   name?: boolean
   image?: boolean
   credits?: boolean
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1938,15 +1772,11 @@ export type UserSelectScalar = {
   name?: boolean
   image?: boolean
   credits?: boolean
-<<<<<<< HEAD
   isVerified?: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-<<<<<<< HEAD
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "image" | "credits" | "isVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.User$projectsArgs<ExtArgs>
@@ -1959,12 +1789,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   followers?: boolean | Prisma.User$followersArgs<ExtArgs>
   following?: boolean | Prisma.User$followingArgs<ExtArgs>
   collections?: boolean | Prisma.User$collectionsArgs<ExtArgs>
-=======
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "image" | "credits" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
-export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  projects?: boolean | Prisma.User$projectsArgs<ExtArgs>
-  voiceAgents?: boolean | Prisma.User$voiceAgentsArgs<ExtArgs>
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1975,7 +1799,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     projects: Prisma.$ProjectPayload<ExtArgs>[]
     voiceAgents: Prisma.$VoiceAgentPayload<ExtArgs>[]
-<<<<<<< HEAD
     likes: Prisma.$ProjectLikePayload<ExtArgs>[]
     bookmarks: Prisma.$ProjectBookmarkPayload<ExtArgs>[]
     comments: Prisma.$ProjectCommentPayload<ExtArgs>[]
@@ -1984,8 +1807,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     followers: Prisma.$UserFollowPayload<ExtArgs>[]
     following: Prisma.$UserFollowPayload<ExtArgs>[]
     collections: Prisma.$CollectionPayload<ExtArgs>[]
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1993,10 +1814,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     name: string
     image: string
     credits: number
-<<<<<<< HEAD
     isVerified: boolean
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -2395,7 +2213,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   projects<T extends Prisma.User$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   voiceAgents<T extends Prisma.User$voiceAgentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$voiceAgentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VoiceAgentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-<<<<<<< HEAD
   likes<T extends Prisma.User$likesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$likesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookmarks<T extends Prisma.User$bookmarksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectBookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.User$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2404,8 +2221,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   followers<T extends Prisma.User$followersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserFollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   following<T extends Prisma.User$followingArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$followingArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserFollowPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   collections<T extends Prisma.User$collectionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$collectionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2440,10 +2255,7 @@ export interface UserFieldRefs {
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly image: Prisma.FieldRef<"User", 'String'>
   readonly credits: Prisma.FieldRef<"User", 'Int'>
-<<<<<<< HEAD
   readonly isVerified: Prisma.FieldRef<"User", 'Boolean'>
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -2642,14 +2454,11 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Skip the first `n` Users.
    */
   skip?: number
-<<<<<<< HEAD
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
    * 
    * Filter by unique combinations of Users.
    */
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
 }
 
@@ -2890,7 +2699,6 @@ export type User$voiceAgentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
-<<<<<<< HEAD
  * User.likes
  */
 export type User$likesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3083,8 +2891,6 @@ export type User$collectionsArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {

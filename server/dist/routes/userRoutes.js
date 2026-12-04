@@ -1,5 +1,4 @@
 import express from "express";
-<<<<<<< HEAD
 import { getAllProjects, getProjectById, getUserCredits, getUserEntitlements, toggleProjectPublic } from "../controllers/userController.js";
 import { protect } from "../middlewares/auth.js";
 import { addProjectToCollection, createUserCollection, getPublicUserProfile, getUserBookmarks, getUserCollections, toggleUserFollow, } from "../controllers/communityController.js";
@@ -15,13 +14,4 @@ userRouter.post('/collections', protect, createUserCollection);
 userRouter.post('/collections/:collectionId/projects', protect, addProjectToCollection);
 userRouter.get('/:userId/profile', getPublicUserProfile);
 userRouter.post('/:userId/follow', protect, toggleUserFollow);
-=======
-import { getAllProjects, getProjectById, getUserCredits, toggleProjectPublic } from "../controllers/userController.js";
-import { protect } from "../middlewares/auth.js";
-const userRouter = express.Router();
-userRouter.get('/credits', protect, getUserCredits);
-userRouter.get('/projects', protect, getAllProjects);
-userRouter.get('/projects/:projectId', protect, getProjectById);
-userRouter.get('/publish/:projectId', protect, toggleProjectPublic);
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export default userRouter;

@@ -80,21 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
-<<<<<<< HEAD
  * Prisma Client JS version: 7.8.0
  * Query Engine version: 3c6e192761c0362d496ed980de936e2f3cebcd3a
  */
 export const prismaVersion: PrismaVersion = {
   client: "7.8.0",
   engine: "3c6e192761c0362d496ed980de936e2f3cebcd3a"
-=======
- * Prisma Client JS version: 7.4.2
- * Query Engine version: 94a226be1cf2967af2541cca5529f0f7ba866919
- */
-export const prismaVersion: PrismaVersion = {
-  client: "7.4.2",
-  engine: "94a226be1cf2967af2541cca5529f0f7ba866919"
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 /**
@@ -395,7 +386,6 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   VoiceAgent: 'VoiceAgent',
-<<<<<<< HEAD
   Project: 'Project',
   ProjectLike: 'ProjectLike',
   ProjectBookmark: 'ProjectBookmark',
@@ -406,9 +396,6 @@ export const ModelName = {
   Collection: 'Collection',
   CollectionProject: 'CollectionProject',
   ProjectView: 'ProjectView'
-=======
-  Project: 'Project'
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,11 +411,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-<<<<<<< HEAD
     modelProps: "user" | "voiceAgent" | "project" | "projectLike" | "projectBookmark" | "projectComment" | "projectRepost" | "clerkSubscription" | "userFollow" | "collection" | "collectionProject" | "projectView"
-=======
-    modelProps: "user" | "voiceAgent" | "project"
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -654,7 +637,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-<<<<<<< HEAD
     ProjectLike: {
       payload: Prisma.$ProjectLikePayload<ExtArgs>
       fields: Prisma.ProjectLikeFieldRefs
@@ -1321,8 +1303,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   }
 } & {
   other: {
@@ -1368,10 +1348,7 @@ export const UserScalarFieldEnum = {
   name: 'name',
   image: 'image',
   credits: 'credits',
-<<<<<<< HEAD
   isVerified: 'isVerified',
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1407,11 +1384,8 @@ export const ProjectScalarFieldEnum = {
   generatedImage: 'generatedImage',
   generatedVideo: 'generatedVideo',
   generatedAudio: 'generatedAudio',
-<<<<<<< HEAD
   voiceScript: 'voiceScript',
   captions: 'captions',
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
   isGenerating: 'isGenerating',
   isPublished: 'isPublished',
   error: 'error',
@@ -1422,7 +1396,6 @@ export const ProjectScalarFieldEnum = {
 export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
 
 
-<<<<<<< HEAD
 export const ProjectLikeScalarFieldEnum = {
   userId: 'userId',
   projectId: 'projectId',
@@ -1514,8 +1487,6 @@ export const ProjectViewScalarFieldEnum = {
 export type ProjectViewScalarFieldEnum = (typeof ProjectViewScalarFieldEnum)[keyof typeof ProjectViewScalarFieldEnum]
 
 
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1532,7 +1503,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-<<<<<<< HEAD
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -1541,8 +1511,6 @@ export const NullsOrder = {
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 
 /**
  * Field references
@@ -1578,7 +1546,6 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
-<<<<<<< HEAD
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
@@ -1586,8 +1553,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1614,16 +1579,6 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
-<<<<<<< HEAD
-=======
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
-    
-
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -1717,7 +1672,6 @@ export type PrismaClientOptions = ({
    * ```
    */
   comments?: runtime.SqlCommenterPlugin[]
-<<<<<<< HEAD
   /**
    * Optional maximum size for the query plan cache. If not provided, a default size will be used.
    * A value of `0` can be used to disable the cache entirely. A higher cache size can improve
@@ -1733,14 +1687,11 @@ export type PrismaClientOptions = ({
    * ```
    */
   queryPlanCacheMaxSize?: number
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   voiceAgent?: Prisma.VoiceAgentOmit
   project?: Prisma.ProjectOmit
-<<<<<<< HEAD
   projectLike?: Prisma.ProjectLikeOmit
   projectBookmark?: Prisma.ProjectBookmarkOmit
   projectComment?: Prisma.ProjectCommentOmit
@@ -1750,8 +1701,6 @@ export type GlobalOmitConfig = {
   collection?: Prisma.CollectionOmit
   collectionProject?: Prisma.CollectionProjectOmit
   projectView?: Prisma.ProjectViewOmit
-=======
->>>>>>> 676b9d9844e87dedbeee9dc44816ee47ebf8958f
 }
 
 /* Types for Logging */
