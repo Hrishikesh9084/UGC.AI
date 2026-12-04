@@ -1,0 +1,27 @@
+import express from "express";
+import { getAllProjects, getProjectById, getUserCredits, getUserEntitlements, toggleProjectPublic } from "../controllers/userController.js";
+import { protect } from "../middlewares/auth.js";
+import {
+    addProjectToCollection,
+    createUserCollection,
+    getPublicUserProfile,
+    getUserBookmarks,
+    getUserCollections,
+    toggleUserFollow,
+} from "../controllers/communityController.js";
+
+const userRouter = express.Router();
+
+userRouter.get('/credits', protect, getUserCredits);
+userRouter.get('/entitlements', protect, getUserEntitlements);
+userRouter.get('/projects', protect, getAllProjects);
+userRouter.get('/projects/:projectId', protect, getProjectById);
+userRouter.get('/publish/:projectId', protect, toggleProjectPublic);
+userRouter.get('/bookmarks', protect, getUserBookmarks);
+userRouter.get('/collections', protect, getUserCollections);
+userRouter.post('/collections', protect, createUserCollection);
+userRouter.post('/collections/:collectionId/projects', protect, addProjectToCollection);
+userRouter.get('/:userId/profile', getPublicUserProfile);
+userRouter.post('/:userId/follow', protect, toggleUserFollow);
+
+export default userRouter;
